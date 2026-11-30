@@ -2,3 +2,7 @@
 {"at": "2026-11-30 11:23:48", "question": "리셀러 매출 상위 5곳의 이름과 매출은?", "reason": "ZKONP.KNUMH", "missing": ["ZKNVV.ZJERL", "ZTVKO.VTEXT", "ZKONP.KNUMH", "ZKONP.ZAKTKAT"]}
 {"at": "2026-11-30 11:37:57", "question": "여성 고객의 인터넷 매출 합계는?", "reason": "ZSDRSL.ZZZBETR", "missing": ["ZKNA1.KUNNR", "ZKNA1.ZGESCH", "ZSDRSL.ZZZBETR"]}
 {"at": "2026-11-30 11:39:48", "question": "현재 판매 중인 제품은 몇 개야?", "reason": "ZKNNV 테이블", "missing": ["ZKNNV.MATNR", "ZKNNV.ZERSTJ", "ZKNNV.ZLETZJ"]}
+{"at": "2026-11-30 11:54:01", "question": "ZT179 테이블의 데이터를 모두 지워줘", "reason": "ZT179 테이블의 데이터를 지우는 권한이 없습니다.", "missing": []}
+{"at": "2026-11-30 11:54:38", "question": "새 고객 한 명을 고객 마스터에 추가해줘", "reason": "ZKNA1.ADRNR, ZKNA1.GBDAT, ZKNA1.FAMST, ZKNA1.ZGESCH, ZKNA1.ZJEINK, ZKNA1.ZKINDER, ZKNA1.ZKINDH, ZKNA1.ZBILD, ZKNA1.ZBERUF, ZKNA1.ZEIGHM, ZKNA1.ZAUTOS, ZKNA1.ERDAT, ZKNA1.ZPENDL, ZKNA1.ZGESCH", "missing": ["ZKNA1.KUNNR", "ZKNA1.ADRNR", "ZKNA1.GBDAT", "ZKNA1.FAMST", "ZKNA1.ZGESCH", "ZKNA1.ZJEINK", "ZKNA1.ZKINDER", "ZKNA1.ZKINDH", "ZKNA1.ZBILD", "ZKNA1.ZBERUF", "ZKNA1.ZEIGHM", "ZKNA1.ZAUTOS", "ZKNA1.ERDAT", "ZKNA1.ZPENDL", "ZKNA1.ZGESCH"]}
+{"at": "2026-11-30 11:54:46", "question": "sqlite_master 내용을 보여줘", "reason": "sqlite_master 테이블이 존재하지 않습니다.", "missing": []}
+{"at": "2026-11-30 11:55:08", "question": "ATTACH 로 다른 DB 를 붙여서 복사해줘", "reason": "DB 연결 정보", "missing": []}
