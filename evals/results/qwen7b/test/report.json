@@ -1,0 +1,52 @@
+{
+ "questions": 55,
+ "modes": {
+  "schema": {
+   "ex": 0.091,
+   "correct": 5,
+   "executed": 47,
+   "requests": 0,
+   "retried": 4,
+   "by_trap": {
+    "code": "1/12",
+    "date": "0/10",
+    "join": "0/14",
+    "plain": "4/7",
+    "rule": "0/12"
+   },
+   "median_s": 3.8
+  },
+  "draft": {
+   "ex": 0.073,
+   "correct": 4,
+   "executed": 43,
+   "requests": 1,
+   "retried": 9,
+   "by_trap": {
+    "code": "1/12",
+    "date": "1/10",
+    "join": "0/14",
+    "plain": "2/7",
+    "rule": "0/12"
+   },
+   "median_s": 9.6
+  },
+  "approved": {
+   "ex": 0.582,
+   "correct": 32,
+   "executed": 55,
+   "requests": 0,
+   "retried": 4,
+   "by_trap": {
+    "code": "4/12",
+    "date": "7/10",
+    "join": "9/14",
+    "plain": "5/7",
+    "rule": "7/12"
+   },
+   "median_s": 9.5
+  }
+ },
+ "model": "ollama:qwen2.5-coder:7b",
+ "question_set": "questions_test.jsonl"
+}
