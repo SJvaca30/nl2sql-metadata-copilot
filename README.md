@@ -5,7 +5,6 @@
 
 - 데모(실제로 돌린 기록): https://sjvaca30.github.io/nl2sql-metadata-copilot/
 - 구조 설명: [docs/architecture.md](docs/architecture.md)
-- 「2026 매치업 X+AI AI Native 클라우드 앱 개발 심화과정」 개인 프로젝트 결과물입니다.
 
 ## 결과 요약
 
