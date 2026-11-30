@@ -1,0 +1,1107 @@
+{
+ "model": "qwen2.5-coder:7b",
+ "tables": {
+  "ZADRC": {
+   "ko": "주소 정보",
+   "description": "주소 정보를 담고 있는 테이블입니다.",
+   "columns": {
+    "ADRNR": {
+     "ko": "주소 번호",
+     "description": "주소의 고유 번호입니다. (confidence: 1.0)",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 655, 자주: 1×1, 2×1, 3×1, ..."
+    },
+    "ORT01": {
+     "ko": "도시",
+     "description": "주소의 도시 이름입니다. (confidence: 1.0)",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 562, 자주: 'Berlin'×14, 'London'×14, 'Paris'×13, ..."
+    },
+    "REGIO": {
+     "ko": "지역",
+     "description": "주소의 지역 코드입니다. (confidence: 1.0)",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 71, 자주: 'CA'×94, 'ENG'×53, 'WA'×42, ..."
+    },
+    "BEZEI": {
+     "ko": "지역 이름",
+     "description": "주소의 지역 이름입니다. (confidence: 1.0)",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 71, 자주: 'California'×94, 'England'×53, 'Washington'×42, ..."
+    },
+    "LAND1": {
+     "ko": "국가 코드",
+     "description": "주소의 국가 코드입니다. (confidence: 1.0)",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 6, 자주: 'US'×376, 'CA'×73, 'DE'×65, ..."
+    },
+    "LANDX": {
+     "ko": "국가 이름",
+     "description": "주소의 국가 이름입니다. (confidence: 1.0)",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 6, 자주: 'United States'×376, 'Canada'×73, 'Germany'×65, ..."
+    },
+    "PSTLZ": {
+     "ko": "우편 번호",
+     "description": "주소의 우편 번호입니다. (confidence: 1.0)",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 635, 자주: '14197'×3, '80074'×3, '12171'×2, ..."
+    },
+    "VKORG": {
+     "ko": "거래 파트너 코드",
+     "description": "거래 파트너의 고유 코드입니다. (confidence: 1.0)",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 10, 자주: 4×127, 1×83, 6×73, ..."
+    }
+   },
+   "missing": [],
+   "latency_s": 36.2,
+   "cached": false
+  },
+  "ZKNA1": {
+   "ko": "고객 정보",
+   "description": "고객의 기본 정보를 담고 있는 테이블입니다.",
+   "columns": {
+    "KUNNR": {
+     "ko": "고객 번호",
+     "description": "고객의 고유한 식별 번호입니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 18484, 자주: 11000×1, 11001×1, ..."
+    },
+    "ADRNR": {
+     "ko": "주소 번호",
+     "description": "고객의 주소를 식별하는 번호입니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 336, 자주: 311×212, 612×212, ..."
+    },
+    "GBDAT": {
+     "ko": "생년월일",
+     "description": "고객의 생년월일입니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 6139, 자주: '1980-10-14'×18, '1972-11-10'×17, ..."
+    },
+    "FAMST": {
+     "ko": "가족 상태",
+     "description": "고객의 가족 상태를 나타냅니다.",
+     "codes": "M: 결혼, S: 미혼",
+     "confidence": 1.0,
+     "evidence": "고유값 2, 자주: 'M'×10011, 'S'×8473"
+    },
+    "ZGESCH": {
+     "ko": "성별",
+     "description": "고객의 성별을 나타냅니다.",
+     "codes": "M: 남성, F: 여성",
+     "confidence": 1.0,
+     "evidence": "고유값 2, 자주: 'M'×9351, 'F'×9133"
+    },
+    "ZJEINK": {
+     "ko": "월 소득",
+     "description": "고객의 월 소득을 나타냅니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 16, 자주: 60000.0×3127, 40000.0×2747, ..."
+    },
+    "ZKINDER": {
+     "ko": "자녀 수",
+     "description": "고객의 자녀 수를 나타냅니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 6, 자주: 0×5165, 2×3779, ..."
+    },
+    "ZKINDH": {
+     "ko": "반려 동물 수",
+     "description": "고객의 반려 동물 수를 나타냅니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 6, 자주: 0×11116, 1×2460, ..."
+    },
+    "ZBILD": {
+     "ko": "학력",
+     "description": "고객의 학력입니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 5, 자주: 'Bachelors'×5356, 'Partial College'×5064, ..."
+    },
+    "ZBERUF": {
+     "ko": "직업",
+     "description": "고객의 직업입니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 5, 자주: 'Professional'×5520, 'Skilled Manual'×4577, ..."
+    },
+    "ZEIGHM": {
+     "ko": "거주 지역",
+     "description": "고객의 거주 지역을 나타냅니다.",
+     "codes": "0: 도시, 1: 농촌",
+     "confidence": 1.0,
+     "evidence": "고유값 2, 자주: '1'×12502, '0'×5982"
+    },
+    "ZAUTOS": {
+     "ko": "차량 수",
+     "description": "고객의 차량 수를 나타냅니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 5, 자주: 2×6457, 1×4883, ..."
+    },
+    "ERDAT": {
+     "ko": "데이터 생성일",
+     "description": "데이터가 생성된 날짜입니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 1124, 자주: '2013-02-04'×56, '2013-12-12'×56, ..."
+    },
+    "ZPENDL": {
+     "ko": "거주 거리",
+     "description": "고객의 거주 거리입니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 5, 자주: '0-1 Miles'×6310, '2-5 Miles'×3234, ..."
+    }
+   },
+   "missing": [],
+   "latency_s": 53.7,
+   "cached": false
+  },
+  "ZKNVV": {
+   "ko": "고객 및 주소 정보",
+   "description": "고객 및 주소 정보를 담고 있는 테이블입니다.",
+   "columns": {
+    "KUNNR": {
+     "ko": "고객 번호",
+     "description": "고객의 고유 번호입니다. (고유값: 701)",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값이 701이고, 자주 나오는 값이 1×1, 2×1 등으로 보입니다."
+    },
+    "ADRNR": {
+     "ko": "주소 번호",
+     "description": "고객의 주소를 식별하는 번호입니다. (고유값: 510)",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값이 510이고, 자주 나오는 값이 41×11, 409×10 등으로 보입니다."
+    },
+    "KDGRP": {
+     "ko": "거래 그룹",
+     "description": "거래 그룹을 나타내는 코드입니다. (고유값: 3)",
+     "codes": "Value Added Reseller: 추가 가치 판매자, Warehouse: 창고, Specialty Bike Shop: 전문 자전거 쇼핑몰",
+     "confidence": 1.0,
+     "evidence": "고유값이 3이고, 자주 나오는 값이 'Value Added Reseller'×238, 'Warehouse'×232 등으로 보입니다."
+    },
+    "NAME1": {
+     "ko": "업체 이름",
+     "description": "업체의 이름입니다. (고유값: 699)",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값이 699이고, 자주 나오는 값이 'Friendly Bike Shop'×2, 'Sports Products Store'×2 등으로 보입니다."
+    },
+    "ZANZMA": {
+     "ko": "판매 금액",
+     "description": "판매 금액을 나타내는 코드입니다. (고유값: 76)",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값이 76이고, 자주 나오는 값이 14×20, 16×20 등으로 보입니다."
+    },
+    "ZBESTF": {
+     "ko": "판매 등급",
+     "description": "판매 등급을 나타내는 코드입니다. (고유값: 3)",
+     "codes": "A: 뛰어난, Q: 우수, S: 보통",
+     "confidence": 1.0,
+     "evidence": "고유값이 3이고, 자주 나오는 값이 'S'×238, 'Q'×232 등으로 보입니다."
+    },
+    "ZBESTM": {
+     "ko": "판매 순위",
+     "description": "판매 순위를 나타내는 코드입니다. (고유값: 12)",
+     "codes": "",
+     "confidence": 0.9,
+     "evidence": "고유값이 12이고, 자주 나오는 값이 5×226, 6×224 등으로 보입니다."
+    },
+    "ZERSTJ": {
+     "ko": "판매 시작 연도",
+     "description": "판매가 시작된 연도를 나타내는 코드입니다. (고유값: 4)",
+     "codes": "",
+     "confidence": 0.9,
+     "evidence": "고유값이 4이고, 자주 나오는 값이 2011×214, 2012×211 등으로 보입니다."
+    },
+    "ZLETZJ": {
+     "ko": "판매 종료 연도",
+     "description": "판매가 종료된 연도를 나타내는 코드입니다. (고유값: 3)",
+     "codes": "",
+     "confidence": 0.9,
+     "evidence": "고유값이 3이고, 자주 나오는 값이 2013×489, 2012×90 등으로 보입니다."
+    },
+    "SPART": {
+     "ko": "자전거 종류",
+     "description": "판매된 자전거의 종류를 나타내는 코드입니다. (고유값: 3)",
+     "codes": "Mountain: 산악 자전거, Touring: 여행 자전거, Road: 도로 자전거",
+     "confidence": 1.0,
+     "evidence": "고유값이 3이고, 자주 나오는 값이 'Road'×300, 'Mountain'×246 등으로 보입니다."
+    },
+    "ZJUMS": {
+     "ko": "판매 금액",
+     "description": "판매 금액을 나타내는 코드입니다. (고유값: 5)",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값이 5이고, 자주 나오는 값이 3000000.0×204, 1500000.0×192 등으로 보입니다."
+    },
+    "BANKA": {
+     "ko": "은행",
+     "description": "거래를 진행한 은행을 나타내는 코드입니다. (고유값: 7)",
+     "codes": "Guardian Bank: 보호자 금융, International Bank: 국제 금융, International Security: 국제 보안, Primary Bank & Reserve: 주요 금융 및 예비, Primary International: 주요 국제, Reserve Security: 예비 보안",
+     "confidence": 1.0,
+     "evidence": "고유값이 7이고, 자주 나오는 값이 'Guardian Bank'×101, 'International Bank'×100 등으로 보입니다."
+    },
+    "ZZART": {
+     "ko": "거래 유형",
+     "description": "거래 유형을 나타내는 코드입니다. (고유값: 3)",
+     "codes": "",
+     "confidence": 0.8,
+     "evidence": "고유값이 3이고, 자주 나오는 값이 3×191, 2×190 등으로 보입니다."
+    },
+    "ZZBETR": {
+     "ko": "거래 금액",
+     "description": "거래 금액을 나타내는 코드입니다. (고유값: 3)",
+     "codes": "",
+     "confidence": 0.7,
+     "evidence": "고유값이 3이고, 자주 나오는 값이 600.0×148, 200.0×22 등으로 보입니다."
+    },
+    "ZJERL": {
+     "ko": "판매 금액",
+     "description": "판매 금액을 나타내는 코드입니다. (고유값: 5)",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값이 5이고, 자주 나오는 값이 300000.0×204, 150000.0×192 등으로 보입니다."
+    },
+    "ZGRJAHR": {
+     "ko": "거래 연도",
+     "description": "거래가 이루어진 연도를 나타내는 코드입니다. (고유값: 32)",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값이 32이고, 자주 나오는 값이 2002×33, 2003×33 등으로 보입니다."
+    }
+   },
+   "missing": [],
+   "latency_s": 73.07,
+   "cached": false
+  },
+  "ZKONP": {
+   "ko": "판촉 정보",
+   "description": "판촉 정보를 담고 있는 테이블입니다.",
+   "columns": {
+    "KNUMH": {
+     "ko": "판촉 번호",
+     "description": "판촉의 고유 번호입니다. (1~16)",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "1~16 범위, 16개의 고유값"
+    },
+    "ZAKTTX": {
+     "ko": "판촉 설명",
+     "description": "판촉의 내용을 설명합니다. (Half-Price Pedal Sale~Volume Discount over 60)",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "Half-Price Pedal Sale, LL Road Frame Sale, Mountain Tire Sale 등 16개의 고유값"
+    },
+    "KBETR": {
+     "ko": "판촉 비용",
+     "description": "판촉에 드는 비용입니다. (0.0~0.5)",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "0.15, 0.1, 0.2, 0.35, 0.5 등 10개의 고유값"
+    },
+    "KSCHL": {
+     "ko": "판촉 종류",
+     "description": "판촉의 종류를 나타냅니다. (Discontinued Product~Volume Discount)",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "Volume Discount, Excess Inventory, Seasonal Discount 등 6개의 고유값"
+    },
+    "ZAKTKAT": {
+     "ko": "판촉 대상",
+     "description": "판촉의 대상이 고객인지 판매자인지 나타냅니다. (Customer~Reseller)",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "Reseller, Customer 등 3개의 고유값"
+    },
+    "DATAB": {
+     "ko": "판촉 시작일",
+     "description": "판촉이 시작된 날짜입니다. (2010-11-29~2013-10-29)",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "2010-12-29, 2012-12-28, 2011-12-29 등 8개의 고유값"
+    },
+    "DATBI": {
+     "ko": "판촉 종료일",
+     "description": "판촉이 종료된 날짜입니다. (2011-12-28~2014-06-30)",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "2013-12-28, 2013-03-29, 2011-12-28 등 10개의 고유값"
+    },
+    "ZMINMG": {
+     "ko": "판촉 최소 수량",
+     "description": "판촉에 포함되는 최소 수량입니다. (0~61)",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "0, 11, 15, 25, 41, 61 등 6개의 고유값"
+    },
+    "ZMAXMG": {
+     "ko": "판촉 최대 수량",
+     "description": "판촉에 포함되는 최대 수량입니다. (14~60)",
+     "codes": "",
+     "confidence": 0.9,
+     "evidence": "14, 24, 40, 60 등 4개의 고유값, 75%의 데이터가 동일한 범위를 가짐"
+    }
+   },
+   "missing": [],
+   "latency_s": 38.81,
+   "cached": false
+  },
+  "ZMARA": {
+   "ko": "물건 정보",
+   "description": "물건의 기본 정보를 담고 있는 테이블입니다.",
+   "columns": {
+    "MATNR": {
+     "ko": "물건 번호",
+     "description": "물건의 고유한 식별 번호입니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 606, 자주: 1×1, 2×1, 3×1, ..."
+    },
+    "BISMT": {
+     "ko": "물건 식별 코드",
+     "description": "물건의 식별 코드입니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 504, 자주: 'CA-1098'×3, 'FR-M94B-38'×3, ..."
+    },
+    "MATKL": {
+     "ko": "물건 카테고리",
+     "description": "물건의 카테고리 코드입니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 37, 자주: 14×70, 2×65, ..."
+    },
+    "GEWEI": {
+     "ko": "단위",
+     "description": "물건의 단위입니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 2, 자주: 'LB '×253, 'G  '×29"
+    },
+    "MEINS": {
+     "ko": "물건 유형",
+     "description": "물건의 유형입니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 1, 자주: 'CM '×253"
+    },
+    "MAKTX": {
+     "ko": "물건 이름",
+     "description": "물건의 이름입니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 504, 자주: 'AWC Logo Cap'×3, 'HL Mountain Frame - Black, 38'×3, ..."
+    },
+    "STPRS": {
+     "ko": "단가",
+     "description": "물건의 단가입니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 134, 자주: 413.1463×12, 486.7066×12, ..."
+    },
+    "ZFERT": {
+     "ko": "거래 유형",
+     "description": "물건의 거래 유형입니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 2, 자주: 1×397, 0×209"
+    },
+    "ZFARBE": {
+     "ko": "색상",
+     "description": "물건의 색상입니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 10, 자주: 'NA'×254, 'Black'×133, ..."
+    },
+    "EISBE": {
+     "ko": "재고 수",
+     "description": "물건의 재고 수입니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 6, 자주: 500×222, 1000×156, ..."
+    },
+    "MINBE": {
+     "ko": "최소 재고 수",
+     "description": "물건의 최소 재고 수입니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 6, 자주: 375×222, 750×156, ..."
+    },
+    "ZLPREIS": {
+     "ko": "할인 단가",
+     "description": "물건의 할인 단가입니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 120, 자주: 306.5636×12, 337.22×12, ..."
+    },
+    "GROES": {
+     "ko": "사이즈",
+     "description": "물건의 사이즈입니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 18, 자주: '44'×40, '48'×36, ..."
+    },
+    "ZGRBER": {
+     "ko": "사이즈 범위",
+     "description": "물건의 사이즈 범위입니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 11, 자주: 'NA'×307, '42-46 CM'×80, ..."
+    },
+    "BRGEW": {
+     "ko": "무게",
+     "description": "물건의 무게입니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 127, 자주: 2.3×8, 2.36×6, ..."
+    },
+    "DZEIT": {
+     "ko": "재고 상태",
+     "description": "물건의 재고 상태입니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 4, 자주: 0×265, 1×204, ..."
+    },
+    "SPART": {
+     "ko": "부서",
+     "description": "물건이 속한 부서입니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 4, 자주: 'R '×162, 'M '×112, ..."
+    },
+    "ZHPREIS": {
+     "ko": "할인 단가",
+     "description": "물건의 할인 단가입니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 120, 자주: 183.9382×12, 202.332×12, ..."
+    },
+    "ZKLASSE": {
+     "ko": "품질 분류",
+     "description": "물건의 품질 분류입니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 3, 자주: 'L '×129, 'H '×121, ..."
+    },
+    "ZSTIL": {
+     "ko": "스타일",
+     "description": "물건의 스타일입니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 3, 자주: 'U '×256, 'W '×38, ..."
+    },
+    "ZMODELL": {
+     "ko": "모델",
+     "description": "물건의 모델입니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 119, 자주: 'LL Road Frame'×30, 'HL Road Frame'×25, ..."
+    },
+    "ZLTEXT": {
+     "ko": "설명",
+     "description": "물건의 설명입니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 114, 자주: 'The LL Frame provides a safe comfortable ride, while offering superior bump absorption in a value-priced aluminum frame.'×30, ..."
+    },
+    "DATAB": {
+     "ko": "생산 일자",
+     "description": "물건이 생산된 일자입니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 4, 자주: '2003-07-01 00:00:00.000'×211, '2013-07-01 00:00:00.000'×195, ..."
+    },
+    "DATBI": {
+     "ko": "입고 일자",
+     "description": "물건이 입고된 일자입니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 2, 자주: '2008-12-27 00:00:00.000'×128, '2007-12-28 00:00:00.000'×72"
+    },
+    "MSTAE": {
+     "ko": "상태",
+     "description": "물건의 상태입니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값 1, 자주: 'Current'×406"
+    }
+   },
+   "missing": [],
+   "latency_s": 91.71,
+   "cached": false
+  },
+  "ZSCAL": {
+   "ko": "ZSCAL",
+   "description": "일련의 날짜와 관련된 정보를 포함하는 테이블",
+   "columns": {
+    "DATUM": {
+     "ko": "날짜",
+     "description": "2005년 1월 1일부터 2014년 12월 31일까지의 날짜",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "20050101~20141231"
+    },
+    "ZDATE": {
+     "ko": "날짜",
+     "description": "2005년 1월 1일부터 2014년 12월 31일까지의 날짜",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "2005-01-01~2014-12-31"
+    },
+    "WOTNR": {
+     "ko": "주차",
+     "description": "1부터 7까지의 주차",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "1~7"
+    },
+    "ZTAGTX": {
+     "ko": "요일",
+     "description": "요일",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "Friday~Wednesday"
+    },
+    "ZTAG": {
+     "ko": "일",
+     "description": "1부터 31까지의 일",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "1~31"
+    },
+    "ZJTAG": {
+     "ko": "일",
+     "description": "1부터 366까지의 일",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "1~366"
+    },
+    "ZKWOCHE": {
+     "ko": "주차",
+     "description": "1부터 53까지의 주차",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "1~53"
+    },
+    "ZMONTX": {
+     "ko": "월",
+     "description": "월",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "April~September"
+    },
+    "MONAT": {
+     "ko": "월",
+     "description": "1부터 12까지의 월",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "1~12"
+    },
+    "ZQUART": {
+     "ko": "분기",
+     "description": "1부터 4까지의 분기",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "1~4"
+    },
+    "ZKJAHR": {
+     "ko": "년",
+     "description": "2005부터 2014까지의 년",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "2005~2014"
+    },
+    "ZKHJ": {
+     "ko": "년",
+     "description": "1부터 2까지의 년",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "1~2"
+    },
+    "ZGQUART": {
+     "ko": "분기",
+     "description": "1부터 4까지의 분기",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "1~4"
+    },
+    "GJAHR": {
+     "ko": "년",
+     "description": "2005부터 2014까지의 년",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "2005~2014"
+    },
+    "ZGHJ": {
+     "ko": "년",
+     "description": "1부터 2까지의 년",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "1~2"
+    }
+   },
+   "missing": [],
+   "latency_s": 42.58,
+   "cached": false
+  },
+  "ZSDRSL": {
+   "ko": "주문 및 결제 정보",
+   "description": "주문 및 결제 정보를 담고 있는 데이터 웨어하우스 테이블입니다.",
+   "columns": {
+    "MATNR": {
+     "ko": "품목 코드",
+     "description": "주문된 품목의 코드입니다. SAP의 품목 코드로, ZMARA 테이블과 조인됩니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "ZSDRSL.MATNR → ZMARA.MATNR (100% 겹침)"
+    },
+    "ERDAT": {
+     "ko": "주문일",
+     "description": "주문이 이루어진 날짜입니다. SAP의 날짜 형식으로, ZSCAL 테이블과 조인됩니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "ZSDRSL.ERDAT → ZSCAL.DATUM (100% 겹침)"
+    },
+    "VDATU": {
+     "ko": "결제일",
+     "description": "결제가 이루어진 날짜입니다. SAP의 날짜 형식으로, ZSCAL 테이블과 조인됩니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "ZSDRSL.VDATU → ZSCAL.DATUM (100% 겹침)"
+    },
+    "WADAT": {
+     "ko": "납품일",
+     "description": "납품이 이루어진 날짜입니다. SAP의 날짜 형식으로, ZSCAL 테이블과 조인됩니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "ZSDRSL.WADAT → ZSCAL.DATUM (100% 겹침)"
+    },
+    "KUNNR": {
+     "ko": "고객 코드",
+     "description": "주문한 고객의 코드입니다. SAP의 고객 코드로, ZKNVV 테이블과 조인됩니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "ZSDRSL.KUNNR → ZKNVV.KUNNR (100% 겹침)"
+    },
+    "PERNR": {
+     "ko": "사원 코드",
+     "description": "주문을 처리한 사원의 코드입니다. SAP의 사원 코드로, 추정됩니다.",
+     "codes": "",
+     "confidence": 0.5,
+     "evidence": "자주 나오는 값: 283×7825, 282×7107, 281×7069 등"
+    },
+    "KNUMH": {
+     "ko": "문서 번호",
+     "description": "주문이나 결제와 관련된 문서의 번호입니다. SAP의 문서 번호로, ZKONP 테이블과 조인됩니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "ZSDRSL.KNUMH → ZKONP.KNUMH (100% 겹침)"
+    },
+    "WAERK": {
+     "ko": "통화 코드",
+     "description": "거래가 이루어진 통화의 코드입니다. SAP의 통화 코드로, ZTCURC 테이블과 조인됩니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "ZSDRSL.WAERK → ZTCURC.WAERK (100% 겹침)"
+    },
+    "VKORG": {
+     "ko": "거래처 코드",
+     "description": "거래처의 코드입니다. SAP의 거래처 코드로, ZTVKO 테이블과 조인됩니다.",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "ZSDRSL.VKORG → ZTVKO.VKORG (100% 겹침)"
+    },
+    "VBELN": {
+     "ko": "문서 번호",
+     "description": "주문이나 결제와 관련된 문서의 번호입니다. SAP의 문서 번호로, 추정됩니다.",
+     "codes": "",
+     "confidence": 0.5,
+     "evidence": "자주 나오는 값: 'SO51721'×72, 'SO51739'×72 등"
+    },
+    "POSNR": {
+     "ko": "품목 줄 번호",
+     "description": "주문 내의 특정 품목의 줄 번호입니다. SAP의 품목 줄 번호로, 추정됩니다.",
+     "codes": "",
+     "confidence": 0.5,
+     "evidence": "자주 나오는 값: 1×3789, 2×3209 등"
+    },
+    "AENNR": {
+     "ko": "증빙 번호",
+     "description": "증빙서의 번호입니다. SAP의 증빙 번호로, 추정됩니다.",
+     "codes": "",
+     "confidence": 0.5,
+     "evidence": "자주 나오는 값: 1×60805, 2×50 등"
+    },
+    "KWMENG": {
+     "ko": "주문 수량",
+     "description": "주문된 품목의 수량입니다. SAP의 수량 코드로, 추정됩니다.",
+     "codes": "",
+     "confidence": 0.5,
+     "evidence": "자주 나오는 값: 1×14532, 2×14177 등"
+    },
+    "NETPR": {
+     "ko": "단가",
+     "description": "단일 품목의 단가입니다. SAP의 단가 코드로, 추정됩니다.",
+     "codes": "",
+     "confidence": 0.5,
+     "evidence": "자주 나오는 값: 469.794×2969, 419.4589×2198 등"
+    },
+    "BRTWR": {
+     "ko": "총 금액",
+     "description": "총 금액입니다. SAP의 금액 코드로, 추정됩니다.",
+     "codes": "",
+     "confidence": 0.5,
+     "evidence": "자주 나오는 값: 419.4589×789, 939.588×674 등"
+    },
+    "ZRABPZ": {
+     "ko": "할인율",
+     "description": "주문에 적용된 할인율입니다. SAP의 할인율 코드로, 추정됩니다.",
+     "codes": "",
+     "confidence": 0.5,
+     "evidence": "자주 나오는 값: 0.0×57573, 0.02×1310 등"
+    },
+    "ZRABAT": {
+     "ko": "할인 금액",
+     "description": "주문에 적용된 할인 금액입니다. SAP의 할인 금액 코드로, 추정됩니다.",
+     "codes": "",
+     "confidence": 0.5,
+     "evidence": "자주 나오는 값: 0.0×57573, 50.1086×166 등"
+    },
+    "STPRS": {
+     "ko": "세액",
+     "description": "세액입니다. SAP의 세액 코드로, 추정됩니다.",
+     "codes": "",
+     "confidence": 0.5,
+     "evidence": "자주 나오는 값: 486.7066×3129, 413.1463×2204 등"
+    },
+    "WAVWR": {
+     "ko": "총 금액(세포함)",
+     "description": "세액이 포함된 총 금액입니다. SAP의 금액 코드로, 추정됩니다.",
+     "codes": "",
+     "confidence": 0.5,
+     "evidence": "자주 나오는 값: 413.1463×789, 973.4132×675 등"
+    },
+    "NETWR": {
+     "ko": "총 금액",
+     "description": "총 금액입니다. SAP의 금액 코드로, 추정됩니다.",
+     "codes": "",
+     "confidence": 0.5,
+     "evidence": "자주 나오는 값: 419.4589×789, 939.588×665 등"
+    },
+    "MWSBP": {
+     "ko": "무게",
+     "description": "무게입니다. SAP의 무게 코드로, 추정됩니다.",
+     "codes": "",
+     "confidence": 0.5,
+     "evidence": "자주 나오는 값: 33.5567×789, 75.167×665 등"
+    },
+    "ZFRACHT": {
+     "ko": "운송비",
+     "description": "운송비입니다. SAP의 운송비 코드로, 추정됩니다.",
+     "codes": "",
+     "confidence": 0.5,
+     "evidence": "자주 나오는 값: 10.4865×789, 23.4897×665 등"
+    }
+   },
+   "missing": [],
+   "latency_s": 92.58,
+   "cached": false
+  },
+  "ZSDWEB": {
+   "ko": "ZSDWEB",
+   "description": "주문 및 결제 정보를 담고 있는 데이터 웨어하우스 테이블",
+   "columns": {
+    "MATNR": {
+     "ko": "품목번호",
+     "description": "품목의 고유한 식별자",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "ZSDWEB.MATNR → ZMARA.MATNR (100% overlap)"
+    },
+    "ERDAT": {
+     "ko": "주문일",
+     "description": "주문이 생성된 날짜",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "ZSDWEB.ERDAT → ZSCAL.DATUM (100% overlap)"
+    },
+    "VDATU": {
+     "ko": "결제일",
+     "description": "결제가 이루어진 날짜",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "ZSDWEB.VDATU → ZSCAL.DATUM (100% overlap)"
+    },
+    "WADAT": {
+     "ko": "납품일",
+     "description": "납품이 이루어진 날짜",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "ZSDWEB.WADAT → ZSCAL.DATUM (100% overlap)"
+    },
+    "KUNNR": {
+     "ko": "고객번호",
+     "description": "고객의 고유한 식별자",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "ZSDWEB.KUNNR → ZKNA1.KUNNR (100% overlap)"
+    },
+    "KNUMH": {
+     "ko": "주문번호",
+     "description": "주문의 고유한 식별자",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "ZSDWEB.KNUMH → ZKONP.KNUMH (100% overlap)"
+    },
+    "WAERK": {
+     "ko": "통화코드",
+     "description": "거래가 이루어진 통화의 코드",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "ZSDWEB.WAERK → ZTCURC.WAERK (100% overlap)"
+    },
+    "VKORG": {
+     "ko": "거래처",
+     "description": "거래처의 코드",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "ZSDWEB.VKORG → ZTVKO.VKORG (100% overlap)"
+    },
+    "VBELN": {
+     "ko": "문서번호",
+     "description": "문서의 고유한 식별자",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "주문 및 결제 문서의 고유한 식별자"
+    },
+    "POSNR": {
+     "ko": "품목위치",
+     "description": "주문 내에서의 품목의 위치",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "주문 내에서의 품목의 위치"
+    },
+    "AENNR": {
+     "ko": "수량",
+     "description": "주문된 수량",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "주문된 수량"
+    },
+    "KWMENG": {
+     "ko": "단위수량",
+     "description": "단위당 수량",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "단위당 수량"
+    },
+    "NETPR": {
+     "ko": "단가",
+     "description": "단위당 가격",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "단위당 가격"
+    },
+    "BRTWR": {
+     "ko": "부가세",
+     "description": "부가세 금액",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "부가세 금액"
+    },
+    "ZRABPZ": {
+     "ko": "할인율",
+     "description": "할인율",
+     "codes": "",
+     "confidence": 0.5,
+     "evidence": "추정"
+    },
+    "ZRABAT": {
+     "ko": "할인금액",
+     "description": "할인금액",
+     "codes": "",
+     "confidence": 0.5,
+     "evidence": "추정"
+    },
+    "STPRS": {
+     "ko": "세액",
+     "description": "세액",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "세액"
+    },
+    "WAVWR": {
+     "ko": "총액",
+     "description": "총 금액",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "총 금액"
+    },
+    "NETWR": {
+     "ko": "총금액",
+     "description": "총 금액",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "총 금액"
+    },
+    "MWSBP": {
+     "ko": "무게",
+     "description": "무게",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "무게"
+    },
+    "ZFRACHT": {
+     "ko": "운송비",
+     "description": "운송비",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "운송비"
+    }
+   },
+   "missing": [],
+   "latency_s": 60.26,
+   "cached": false
+  },
+  "ZT023": {
+   "ko": "물류 및 품질 관리",
+   "description": "물류 및 품질 관리에 관련된 데이터를 저장합니다.",
+   "columns": {
+    "MATKL": {
+     "ko": "물류 분류 코드",
+     "description": "물류 분류 코드로, 각 물류 분류에 대한 고유한 코드를 나타냅니다. (confidence: 1.0)",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "ZMARA.MATKL → ZT023.MATKL (겹침 100%)"
+    },
+    "WGBEZ": {
+     "ko": "물류 항목 설명",
+     "description": "물류 항목에 대한 설명을 나타냅니다. (confidence: 1.0)",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값: Bib-Shorts~Wheels"
+    },
+    "PRODH": {
+     "ko": "생산 분류 코드",
+     "description": "생산 분류 코드로, 각 생산 분류에 대한 고유한 코드를 나타냅니다. (confidence: 1.0)",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "ZT023.PRODH → ZT179.PRODH (겹침 100%)"
+    }
+   },
+   "missing": [],
+   "latency_s": 13.03,
+   "cached": false
+  },
+  "ZT179": {
+   "ko": "제품 정보",
+   "description": "제품의 종류와 관련된 정보를 담고 있습니다.",
+   "columns": {
+    "PRODH": {
+     "ko": "제품 코드",
+     "description": "제품의 고유한 식별 코드입니다. (1~4)",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "범위 1~4, 자주: 1×1, 2×1, 3×1, 4×1"
+    },
+    "VTEXT": {
+     "ko": "제품 설명",
+     "description": "제품의 종류를 설명하는 텍스트입니다. (Accessories, Bikes, Clothing, Components)",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "범위 Accessories~Components, 자주: 'Accessories'×1, 'Bikes'×1, 'Clothing'×1, 'Components'×1"
+    }
+   },
+   "missing": [],
+   "latency_s": 9.23,
+   "cached": false
+  },
+  "ZTCURC": {
+   "ko": "통화 정보",
+   "description": "통화에 대한 정보를 담고 있습니다.",
+   "columns": {
+    "WAERK": {
+     "ko": "통화 코드",
+     "description": "통화의 코드를 나타냅니다. (confidence: 1.0)",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "WAERK 컬럼의 고유값이 105개로, ZSDRSL.WAERK와 ZSDWEB.WAERK와 100% 겹침"
+    },
+    "ISOCD": {
+     "ko": "ISO 통화 코드",
+     "description": "ISO 표준에 따른 통화 코드를 나타냅니다. (confidence: 1.0)",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "ISOCD 컬럼의 고유값이 105개로, ZSDRSL.WAERK와 ZSDWEB.WAERK와 100% 겹침"
+    },
+    "LTEXT": {
+     "ko": "통화 설명",
+     "description": "통화의 설명을 나타냅니다. (confidence: 1.0)",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "LTEXT 컬럼의 고유값이 105개로, ZSDRSL.WAERK와 ZSDWEB.WAERK와 100% 겹침"
+    }
+   },
+   "missing": [],
+   "latency_s": 14.03,
+   "cached": false
+  },
+  "ZTVKO": {
+   "ko": "영업 지역 정보",
+   "description": "영업 지역에 대한 정보를 담고 있습니다.",
+   "columns": {
+    "VKORG": {
+     "ko": "영업 지역 코드",
+     "description": "영업 지역의 고유 코드입니다. (confidence: 1.0)",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "조인 후보: ZADRC.VKORG → ZTVKO.VKORG, ZSDRSL.VKORG → ZTVKO.VKORG, ZSDWEB.VKORG → ZTVKO.VKORG"
+    },
+    "VTEXT": {
+     "ko": "영업 지역 이름",
+     "description": "영업 지역의 이름입니다. (confidence: 1.0)",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값: Australia~United Kingdom"
+    },
+    "LAND1": {
+     "ko": "국가 코드",
+     "description": "영업 지역이 위치한 국가의 코드입니다. (confidence: 1.0)",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값: Australia~United States"
+    },
+    "ZREGGRP": {
+     "ko": "영업 지역 그룹",
+     "description": "영업 지역이 속한 그룹입니다. (confidence: 1.0)",
+     "codes": "",
+     "confidence": 1.0,
+     "evidence": "고유값: Europe~Pacific"
+    }
+   },
+   "missing": [],
+   "latency_s": 14.11,
+   "cached": false
+  }
+ }
+}

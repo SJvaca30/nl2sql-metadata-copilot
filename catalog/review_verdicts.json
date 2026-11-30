@@ -1,0 +1,578 @@
+{
+ "reviewer": "Claude(AI 코딩 도우미)가 데이터 담당자 역할로 정답표와 대조해 판정 (2026-11-30)",
+ "criteria": {
+  "same": "같은 대상. 그대로 승인",
+  "partial": "비슷하지만 SQL에서 다른 컬럼·값을 고르게 만들 차이(금액 종류, 달력/회계, 코드값 누락)",
+  "wrong": "다른 대상"
+ },
+ "verdicts": {
+  "ZSDWEB.MATNR": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZSDWEB.ERDAT": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZSDWEB.VDATU": {
+   "verdict": "wrong",
+   "reason": "납기일을 결제일로"
+  },
+  "ZSDWEB.WADAT": {
+   "verdict": "partial",
+   "reason": "출고일을 납품일로"
+  },
+  "ZSDWEB.KUNNR": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZSDWEB.KNUMH": {
+   "verdict": "wrong",
+   "reason": "프로모션 키를 주문번호로"
+  },
+  "ZSDWEB.WAERK": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZSDWEB.VKORG": {
+   "verdict": "wrong",
+   "reason": "판매 지역을 거래처로"
+  },
+  "ZSDWEB.VBELN": {
+   "verdict": "partial",
+   "reason": "판매 주문 번호인지 불분명(주문 건수 계산에 필요)"
+  },
+  "ZSDWEB.POSNR": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZSDWEB.AENNR": {
+   "verdict": "wrong",
+   "reason": "개정 번호를 수량으로"
+  },
+  "ZSDWEB.KWMENG": {
+   "verdict": "partial",
+   "reason": "주문 수량을 단위당 수량으로"
+  },
+  "ZSDWEB.NETPR": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZSDWEB.BRTWR": {
+   "verdict": "wrong",
+   "reason": "할인 전 총매출을 부가세로"
+  },
+  "ZSDWEB.ZRABPZ": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZSDWEB.ZRABAT": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZSDWEB.STPRS": {
+   "verdict": "wrong",
+   "reason": "표준원가를 세액으로"
+  },
+  "ZSDWEB.WAVWR": {
+   "verdict": "wrong",
+   "reason": "매출원가를 총액으로"
+  },
+  "ZSDWEB.NETWR": {
+   "verdict": "partial",
+   "reason": "순매출(할인 후·세금 제외)인지 밝히지 않음"
+  },
+  "ZSDWEB.MWSBP": {
+   "verdict": "wrong",
+   "reason": "세금을 무게로"
+  },
+  "ZSDWEB.ZFRACHT": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZSDRSL.MATNR": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZSDRSL.ERDAT": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZSDRSL.VDATU": {
+   "verdict": "wrong",
+   "reason": "납기일을 결제일로"
+  },
+  "ZSDRSL.WADAT": {
+   "verdict": "partial",
+   "reason": "출고일을 납품일로"
+  },
+  "ZSDRSL.KUNNR": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZSDRSL.PERNR": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZSDRSL.KNUMH": {
+   "verdict": "wrong",
+   "reason": "프로모션 키를 문서 번호로"
+  },
+  "ZSDRSL.WAERK": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZSDRSL.VKORG": {
+   "verdict": "partial",
+   "reason": "판매 지역을 거래처로(조인 대상은 맞음)"
+  },
+  "ZSDRSL.VBELN": {
+   "verdict": "partial",
+   "reason": "판매 주문 번호인지 불분명"
+  },
+  "ZSDRSL.POSNR": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZSDRSL.AENNR": {
+   "verdict": "wrong",
+   "reason": "개정 번호를 증빙 번호로"
+  },
+  "ZSDRSL.KWMENG": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZSDRSL.NETPR": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZSDRSL.BRTWR": {
+   "verdict": "partial",
+   "reason": "할인 전 금액인지 밝히지 않음"
+  },
+  "ZSDRSL.ZRABPZ": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZSDRSL.ZRABAT": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZSDRSL.STPRS": {
+   "verdict": "wrong",
+   "reason": "표준원가를 세액으로"
+  },
+  "ZSDRSL.WAVWR": {
+   "verdict": "wrong",
+   "reason": "매출원가를 세 포함 총액으로"
+  },
+  "ZSDRSL.NETWR": {
+   "verdict": "partial",
+   "reason": "순매출인지 밝히지 않음"
+  },
+  "ZSDRSL.MWSBP": {
+   "verdict": "wrong",
+   "reason": "세금을 무게로"
+  },
+  "ZSDRSL.ZFRACHT": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZMARA.MATNR": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZMARA.BISMT": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZMARA.MATKL": {
+   "verdict": "partial",
+   "reason": "하위 분류 키를 카테고리로(상·하위 혼동 가능)"
+  },
+  "ZMARA.GEWEI": {
+   "verdict": "partial",
+   "reason": "무게 단위를 단위로"
+  },
+  "ZMARA.MEINS": {
+   "verdict": "wrong",
+   "reason": "크기 단위를 물건 유형으로"
+  },
+  "ZMARA.MAKTX": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZMARA.STPRS": {
+   "verdict": "partial",
+   "reason": "표준원가를 단가로"
+  },
+  "ZMARA.ZFERT": {
+   "verdict": "wrong",
+   "reason": "완제품 여부를 거래 유형으로"
+  },
+  "ZMARA.ZFARBE": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZMARA.EISBE": {
+   "verdict": "partial",
+   "reason": "안전 재고를 재고 수로"
+  },
+  "ZMARA.MINBE": {
+   "verdict": "partial",
+   "reason": "재주문점을 최소 재고로"
+  },
+  "ZMARA.ZLPREIS": {
+   "verdict": "partial",
+   "reason": "정가를 할인 단가로"
+  },
+  "ZMARA.GROES": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZMARA.ZGRBER": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZMARA.BRGEW": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZMARA.DZEIT": {
+   "verdict": "wrong",
+   "reason": "제조 소요일을 재고 상태로"
+  },
+  "ZMARA.SPART": {
+   "verdict": "wrong",
+   "reason": "제품 라인(R/M/T/S)을 부서로, 코드값 없음"
+  },
+  "ZMARA.ZHPREIS": {
+   "verdict": "partial",
+   "reason": "딜러 가격을 할인 단가로"
+  },
+  "ZMARA.ZKLASSE": {
+   "verdict": "partial",
+   "reason": "등급 코드값(H/M/L) 없음"
+  },
+  "ZMARA.ZSTIL": {
+   "verdict": "partial",
+   "reason": "스타일 코드값(W/M/U) 없음"
+  },
+  "ZMARA.ZMODELL": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZMARA.ZLTEXT": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZMARA.DATAB": {
+   "verdict": "wrong",
+   "reason": "유효 시작일을 생산 일자로"
+  },
+  "ZMARA.DATBI": {
+   "verdict": "wrong",
+   "reason": "유효 종료일을 입고 일자로"
+  },
+  "ZMARA.MSTAE": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZT023.MATKL": {
+   "verdict": "partial",
+   "reason": "하위 분류 키를 물류 분류로"
+  },
+  "ZT023.WGBEZ": {
+   "verdict": "partial",
+   "reason": "하위 분류명을 물류 항목으로"
+  },
+  "ZT023.PRODH": {
+   "verdict": "partial",
+   "reason": "상위 분류 키를 생산 분류로"
+  },
+  "ZT179.PRODH": {
+   "verdict": "partial",
+   "reason": "분류 키를 제품 코드로"
+  },
+  "ZT179.VTEXT": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZKNA1.KUNNR": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZKNA1.ADRNR": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZKNA1.GBDAT": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZKNA1.FAMST": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZKNA1.ZGESCH": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZKNA1.ZJEINK": {
+   "verdict": "partial",
+   "reason": "연 소득을 월 소득으로"
+  },
+  "ZKNA1.ZKINDER": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZKNA1.ZKINDH": {
+   "verdict": "wrong",
+   "reason": "함께 사는 자녀 수를 반려 동물 수로"
+  },
+  "ZKNA1.ZBILD": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZKNA1.ZBERUF": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZKNA1.ZEIGHM": {
+   "verdict": "wrong",
+   "reason": "주택 소유 여부를 거주 지역으로"
+  },
+  "ZKNA1.ZAUTOS": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZKNA1.ERDAT": {
+   "verdict": "wrong",
+   "reason": "첫 구매일을 데이터 생성일로"
+  },
+  "ZKNA1.ZPENDL": {
+   "verdict": "partial",
+   "reason": "통근 거리를 거주 거리로"
+  },
+  "ZADRC.ADRNR": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZADRC.ORT01": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZADRC.REGIO": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZADRC.BEZEI": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZADRC.LAND1": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZADRC.LANDX": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZADRC.PSTLZ": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZADRC.VKORG": {
+   "verdict": "wrong",
+   "reason": "판매 지역 키를 거래 파트너로"
+  },
+  "ZSCAL.DATUM": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZSCAL.ZDATE": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZSCAL.WOTNR": {
+   "verdict": "wrong",
+   "reason": "요일 번호를 주차로"
+  },
+  "ZSCAL.ZTAGTX": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZSCAL.ZTAG": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZSCAL.ZJTAG": {
+   "verdict": "partial",
+   "reason": "연중 일수를 일로"
+  },
+  "ZSCAL.ZKWOCHE": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZSCAL.ZMONTX": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZSCAL.MONAT": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZSCAL.ZQUART": {
+   "verdict": "partial",
+   "reason": "달력 분기인지 밝히지 않음"
+  },
+  "ZSCAL.ZKJAHR": {
+   "verdict": "partial",
+   "reason": "달력 연도인지 밝히지 않음"
+  },
+  "ZSCAL.ZKHJ": {
+   "verdict": "wrong",
+   "reason": "달력 반기를 년으로"
+  },
+  "ZSCAL.ZGQUART": {
+   "verdict": "partial",
+   "reason": "회계 분기인지 밝히지 않음"
+  },
+  "ZSCAL.GJAHR": {
+   "verdict": "partial",
+   "reason": "회계 연도(7월 시작)인지 밝히지 않음"
+  },
+  "ZSCAL.ZGHJ": {
+   "verdict": "wrong",
+   "reason": "회계 반기를 년으로"
+  },
+  "ZTVKO.VKORG": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZTVKO.VTEXT": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZTVKO.LAND1": {
+   "verdict": "partial",
+   "reason": "값은 국가명인데 국가 코드로 적음"
+  },
+  "ZTVKO.ZREGGRP": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZKNVV.KUNNR": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZKNVV.ADRNR": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZKNVV.KDGRP": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZKNVV.NAME1": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZKNVV.ZANZMA": {
+   "verdict": "wrong",
+   "reason": "직원 수를 판매 금액으로"
+  },
+  "ZKNVV.ZBESTF": {
+   "verdict": "wrong",
+   "reason": "주문 주기(A/S/Q)를 판매 등급으로"
+  },
+  "ZKNVV.ZBESTM": {
+   "verdict": "wrong",
+   "reason": "주문 월을 판매 순위로"
+  },
+  "ZKNVV.ZERSTJ": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZKNVV.ZLETZJ": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZKNVV.SPART": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZKNVV.ZJUMS": {
+   "verdict": "partial",
+   "reason": "연 매출인지 밝히지 않음(같은 이름 3개)"
+  },
+  "ZKNVV.BANKA": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZKNVV.ZZART": {
+   "verdict": "partial",
+   "reason": "최소 결제 유형을 거래 유형으로"
+  },
+  "ZKNVV.ZZBETR": {
+   "verdict": "partial",
+   "reason": "최소 결제 금액을 거래 금액으로"
+  },
+  "ZKNVV.ZJERL": {
+   "verdict": "partial",
+   "reason": "연 수익을 판매 금액으로"
+  },
+  "ZKNVV.ZGRJAHR": {
+   "verdict": "wrong",
+   "reason": "개업 연도를 거래 연도로"
+  },
+  "ZKONP.KNUMH": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZKONP.ZAKTTX": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZKONP.KBETR": {
+   "verdict": "wrong",
+   "reason": "할인율을 판촉 비용으로"
+  },
+  "ZKONP.KSCHL": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZKONP.ZAKTKAT": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZKONP.DATAB": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZKONP.DATBI": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZKONP.ZMINMG": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZKONP.ZMAXMG": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZTCURC.WAERK": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZTCURC.ISOCD": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  },
+  "ZTCURC.LTEXT": {
+   "verdict": "same",
+   "reason": "같은 대상"
+  }
+ }
+}

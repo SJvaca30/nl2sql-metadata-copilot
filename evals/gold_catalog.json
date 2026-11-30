@@ -1,0 +1,962 @@
+{
+ "source": "Microsoft AdventureWorksDW (MIT, github.com/microsoft/sql-server-samples)",
+ "rules": [
+  "매출·판매액은 순매출 NETWR(할인 후, 세금·운임 제외)을 뜻한다. 할인 전 금액은 BRTWR.",
+  "총이익(매출총이익) = NETWR - WAVWR(매출원가).",
+  "주문 건수 = COUNT(DISTINCT VBELN). 행 수는 주문 품목 수다.",
+  "전체 매출 = 인터넷(ZSDWEB) + 리셀러(ZSDRSL). 채널을 말하지 않으면 두 테이블을 합친다.",
+  "연도만 말하면 달력 연도 ZSCAL.ZKJAHR. '회계연도'라고 하면 ZSCAL.GJAHR(7월 시작).",
+  "날짜 조인: 판매 실적의 ERDAT(주문일) = ZSCAL.DATUM.",
+  "ZSDWEB.KUNNR 은 개인 고객(ZKNA1), ZSDRSL.KUNNR 은 리셀러(ZKNVV)다."
+ ],
+ "tables": {
+  "ZSDWEB": {
+   "orig": "FactInternetSales",
+   "ko": "인터넷 판매 실적",
+   "description": "온라인(웹) 채널 판매 주문 품목. 1행 = 주문 1건의 품목 1줄. 고객은 개인(ZKNA1).",
+   "rows": 60398,
+   "columns": {
+    "MATNR": {
+     "orig": "ProductKey",
+     "ko": "제품 키",
+     "description": "제품 마스터 ZMARA.MATNR 로 조인",
+     "type": "INTEGER"
+    },
+    "ERDAT": {
+     "orig": "OrderDateKey",
+     "ko": "주문일 키",
+     "description": "YYYYMMDD 정수. 달력 ZSCAL.DATUM 으로 조인",
+     "type": "INTEGER"
+    },
+    "VDATU": {
+     "orig": "DueDateKey",
+     "ko": "납기일 키",
+     "description": "YYYYMMDD 정수. ZSCAL.DATUM 으로 조인",
+     "type": "INTEGER"
+    },
+    "WADAT": {
+     "orig": "ShipDateKey",
+     "ko": "출고일 키",
+     "description": "YYYYMMDD 정수. ZSCAL.DATUM 으로 조인",
+     "type": "INTEGER"
+    },
+    "KUNNR": {
+     "orig": "CustomerKey",
+     "ko": "고객 키",
+     "description": "개인 고객 ZKNA1.KUNNR 로 조인",
+     "type": "INTEGER"
+    },
+    "KNUMH": {
+     "orig": "PromotionKey",
+     "ko": "프로모션 키",
+     "description": "ZKONP.KNUMH 로 조인. 1 = 할인 없음",
+     "type": "INTEGER"
+    },
+    "WAERK": {
+     "orig": "CurrencyKey",
+     "ko": "통화 키",
+     "description": "ZTCURC.WAERK 로 조인",
+     "type": "INTEGER"
+    },
+    "VKORG": {
+     "orig": "SalesTerritoryKey",
+     "ko": "판매 지역 키",
+     "description": "ZTVKO.VKORG 로 조인",
+     "type": "INTEGER"
+    },
+    "VBELN": {
+     "orig": "SalesOrderNumber",
+     "ko": "판매 주문 번호",
+     "description": "주문 1건에 품목 여러 줄. 주문 건수는 COUNT(DISTINCT VBELN)",
+     "type": "TEXT"
+    },
+    "POSNR": {
+     "orig": "SalesOrderLineNumber",
+     "ko": "주문 품목 번호",
+     "description": "주문 안의 줄 번호",
+     "type": "INTEGER"
+    },
+    "AENNR": {
+     "orig": "RevisionNumber",
+     "ko": "개정 번호",
+     "description": "주문 변경 횟수",
+     "type": "INTEGER"
+    },
+    "KWMENG": {
+     "orig": "OrderQuantity",
+     "ko": "주문 수량",
+     "description": "단위: 개",
+     "type": "INTEGER"
+    },
+    "NETPR": {
+     "orig": "UnitPrice",
+     "ko": "단가",
+     "description": "제품 1개 가격(USD)",
+     "type": "REAL"
+    },
+    "BRTWR": {
+     "orig": "ExtendedAmount",
+     "ko": "총매출(할인 전)",
+     "description": "단가 × 수량. 할인 전 금액(USD)",
+     "type": "REAL"
+    },
+    "ZRABPZ": {
+     "orig": "UnitPriceDiscountPct",
+     "ko": "단가 할인율",
+     "description": "0~1 비율",
+     "type": "REAL"
+    },
+    "ZRABAT": {
+     "orig": "DiscountAmount",
+     "ko": "할인 금액",
+     "description": "USD",
+     "type": "REAL"
+    },
+    "STPRS": {
+     "orig": "ProductStandardCost",
+     "ko": "제품 표준원가",
+     "description": "제품 1개 원가(USD)",
+     "type": "REAL"
+    },
+    "WAVWR": {
+     "orig": "TotalProductCost",
+     "ko": "매출원가",
+     "description": "표준원가 × 수량(USD)",
+     "type": "REAL"
+    },
+    "NETWR": {
+     "orig": "SalesAmount",
+     "ko": "순매출",
+     "description": "할인 후 매출(USD). 세금·운임 제외. '매출'은 이 컬럼",
+     "type": "REAL"
+    },
+    "MWSBP": {
+     "orig": "TaxAmt",
+     "ko": "세금",
+     "description": "USD",
+     "type": "REAL"
+    },
+    "ZFRACHT": {
+     "orig": "Freight",
+     "ko": "운임",
+     "description": "USD",
+     "type": "REAL"
+    }
+   }
+  },
+  "ZSDRSL": {
+   "orig": "FactResellerSales",
+   "ko": "리셀러 판매 실적",
+   "description": "리셀러(도매) 채널 판매 주문 품목. 1행 = 주문 품목 1줄. 고객은 리셀러(ZKNVV).",
+   "rows": 60855,
+   "columns": {
+    "MATNR": {
+     "orig": "ProductKey",
+     "ko": "제품 키",
+     "description": "ZMARA.MATNR 로 조인",
+     "type": "INTEGER"
+    },
+    "ERDAT": {
+     "orig": "OrderDateKey",
+     "ko": "주문일 키",
+     "description": "YYYYMMDD 정수. ZSCAL.DATUM 으로 조인",
+     "type": "INTEGER"
+    },
+    "VDATU": {
+     "orig": "DueDateKey",
+     "ko": "납기일 키",
+     "description": "YYYYMMDD 정수",
+     "type": "INTEGER"
+    },
+    "WADAT": {
+     "orig": "ShipDateKey",
+     "ko": "출고일 키",
+     "description": "YYYYMMDD 정수",
+     "type": "INTEGER"
+    },
+    "KUNNR": {
+     "orig": "ResellerKey",
+     "ko": "리셀러 키",
+     "description": "리셀러 ZKNVV.KUNNR 로 조인(개인 고객 ZKNA1 아님)",
+     "type": "INTEGER"
+    },
+    "PERNR": {
+     "orig": "EmployeeKey",
+     "ko": "영업 사원 키",
+     "description": "사원 번호(사원 마스터는 없음)",
+     "type": "INTEGER"
+    },
+    "KNUMH": {
+     "orig": "PromotionKey",
+     "ko": "프로모션 키",
+     "description": "ZKONP.KNUMH 로 조인",
+     "type": "INTEGER"
+    },
+    "WAERK": {
+     "orig": "CurrencyKey",
+     "ko": "통화 키",
+     "description": "ZTCURC.WAERK 로 조인",
+     "type": "INTEGER"
+    },
+    "VKORG": {
+     "orig": "SalesTerritoryKey",
+     "ko": "판매 지역 키",
+     "description": "ZTVKO.VKORG 로 조인",
+     "type": "INTEGER"
+    },
+    "VBELN": {
+     "orig": "SalesOrderNumber",
+     "ko": "판매 주문 번호",
+     "description": "주문 건수는 COUNT(DISTINCT VBELN)",
+     "type": "TEXT"
+    },
+    "POSNR": {
+     "orig": "SalesOrderLineNumber",
+     "ko": "주문 품목 번호",
+     "description": "",
+     "type": "INTEGER"
+    },
+    "AENNR": {
+     "orig": "RevisionNumber",
+     "ko": "개정 번호",
+     "description": "",
+     "type": "INTEGER"
+    },
+    "KWMENG": {
+     "orig": "OrderQuantity",
+     "ko": "주문 수량",
+     "description": "단위: 개",
+     "type": "INTEGER"
+    },
+    "NETPR": {
+     "orig": "UnitPrice",
+     "ko": "단가",
+     "description": "USD",
+     "type": "REAL"
+    },
+    "BRTWR": {
+     "orig": "ExtendedAmount",
+     "ko": "총매출(할인 전)",
+     "description": "USD",
+     "type": "REAL"
+    },
+    "ZRABPZ": {
+     "orig": "UnitPriceDiscountPct",
+     "ko": "단가 할인율",
+     "description": "0~1 비율",
+     "type": "REAL"
+    },
+    "ZRABAT": {
+     "orig": "DiscountAmount",
+     "ko": "할인 금액",
+     "description": "USD",
+     "type": "REAL"
+    },
+    "STPRS": {
+     "orig": "ProductStandardCost",
+     "ko": "제품 표준원가",
+     "description": "USD",
+     "type": "REAL"
+    },
+    "WAVWR": {
+     "orig": "TotalProductCost",
+     "ko": "매출원가",
+     "description": "USD",
+     "type": "REAL"
+    },
+    "NETWR": {
+     "orig": "SalesAmount",
+     "ko": "순매출",
+     "description": "할인 후 매출(USD). 세금·운임 제외",
+     "type": "REAL"
+    },
+    "MWSBP": {
+     "orig": "TaxAmt",
+     "ko": "세금",
+     "description": "USD",
+     "type": "REAL"
+    },
+    "ZFRACHT": {
+     "orig": "Freight",
+     "ko": "운임",
+     "description": "USD",
+     "type": "REAL"
+    }
+   }
+  },
+  "ZMARA": {
+   "orig": "DimProduct",
+   "ko": "제품 마스터",
+   "description": "제품 1개 = 1행(같은 제품의 가격 이력 행이 여러 개일 수 있음).",
+   "rows": 606,
+   "columns": {
+    "MATNR": {
+     "orig": "ProductKey",
+     "ko": "제품 키",
+     "description": "기본 키",
+     "type": "INTEGER"
+    },
+    "BISMT": {
+     "orig": "ProductAlternateKey",
+     "ko": "제품 코드",
+     "description": "업무용 제품 번호(예: BK-R93R-62)",
+     "type": "TEXT"
+    },
+    "MATKL": {
+     "orig": "ProductSubcategoryKey",
+     "ko": "제품 하위 분류 키",
+     "description": "ZT023.MATKL 로 조인",
+     "type": "INTEGER"
+    },
+    "GEWEI": {
+     "orig": "WeightUnitMeasureCode",
+     "ko": "무게 단위",
+     "description": "LB, G",
+     "type": "TEXT"
+    },
+    "MEINS": {
+     "orig": "SizeUnitMeasureCode",
+     "ko": "크기 단위",
+     "description": "CM",
+     "type": "TEXT"
+    },
+    "MAKTX": {
+     "orig": "EnglishProductName",
+     "ko": "제품명",
+     "description": "영문 제품명",
+     "type": "TEXT"
+    },
+    "STPRS": {
+     "orig": "StandardCost",
+     "ko": "표준원가",
+     "description": "USD",
+     "type": "REAL"
+    },
+    "ZFERT": {
+     "orig": "FinishedGoodsFlag",
+     "ko": "완제품 여부",
+     "description": "1 = 판매용 완제품, 0 = 부품",
+     "type": "INTEGER"
+    },
+    "ZFARBE": {
+     "orig": "Color",
+     "ko": "색상",
+     "description": "Black, Red, Silver … NA = 색 없음",
+     "type": "TEXT"
+    },
+    "EISBE": {
+     "orig": "SafetyStockLevel",
+     "ko": "안전 재고",
+     "description": "개",
+     "type": "INTEGER"
+    },
+    "MINBE": {
+     "orig": "ReorderPoint",
+     "ko": "재주문점",
+     "description": "개",
+     "type": "INTEGER"
+    },
+    "ZLPREIS": {
+     "orig": "ListPrice",
+     "ko": "정가",
+     "description": "USD",
+     "type": "REAL"
+    },
+    "GROES": {
+     "orig": "Size",
+     "ko": "크기",
+     "description": "프레임 크기 등",
+     "type": "TEXT"
+    },
+    "ZGRBER": {
+     "orig": "SizeRange",
+     "ko": "크기 범위",
+     "description": "",
+     "type": "TEXT"
+    },
+    "BRGEW": {
+     "orig": "Weight",
+     "ko": "무게",
+     "description": "단위는 GEWEI",
+     "type": "REAL"
+    },
+    "DZEIT": {
+     "orig": "DaysToManufacture",
+     "ko": "제조 소요일",
+     "description": "일",
+     "type": "INTEGER"
+    },
+    "SPART": {
+     "orig": "ProductLine",
+     "ko": "제품 라인",
+     "description": "R = 로드, M = 산악, T = 투어링, S = 표준. 고정 길이라 값 끝에 공백이 붙는다('R ') → TRIM(SPART) = 'R'로 비교",
+     "type": "TEXT"
+    },
+    "ZHPREIS": {
+     "orig": "DealerPrice",
+     "ko": "딜러 가격",
+     "description": "USD",
+     "type": "REAL"
+    },
+    "ZKLASSE": {
+     "orig": "Class",
+     "ko": "등급",
+     "description": "H = 고급, M = 중급, L = 보급. 값 끝 공백 → TRIM 으로 비교",
+     "type": "TEXT"
+    },
+    "ZSTIL": {
+     "orig": "Style",
+     "ko": "스타일",
+     "description": "W = 여성용, M = 남성용, U = 공용. 값 끝 공백 → TRIM 으로 비교",
+     "type": "TEXT"
+    },
+    "ZMODELL": {
+     "orig": "ModelName",
+     "ko": "모델명",
+     "description": "",
+     "type": "TEXT"
+    },
+    "ZLTEXT": {
+     "orig": "EnglishDescription",
+     "ko": "제품 설명",
+     "description": "영문 설명",
+     "type": "TEXT"
+    },
+    "DATAB": {
+     "orig": "StartDate",
+     "ko": "유효 시작일",
+     "description": "가격 이력 시작일",
+     "type": "TEXT"
+    },
+    "DATBI": {
+     "orig": "EndDate",
+     "ko": "유효 종료일",
+     "description": "NULL = 현재 유효",
+     "type": "TEXT"
+    },
+    "MSTAE": {
+     "orig": "Status",
+     "ko": "상태",
+     "description": "Current = 현재 판매 중",
+     "type": "TEXT"
+    }
+   }
+  },
+  "ZT023": {
+   "orig": "DimProductSubcategory",
+   "ko": "제품 하위 분류",
+   "description": "예: Mountain Bikes, Helmets.",
+   "rows": 37,
+   "columns": {
+    "MATKL": {
+     "orig": "ProductSubcategoryKey",
+     "ko": "하위 분류 키",
+     "description": "기본 키",
+     "type": "INTEGER"
+    },
+    "WGBEZ": {
+     "orig": "EnglishProductSubcategoryName",
+     "ko": "하위 분류명",
+     "description": "영문",
+     "type": "TEXT"
+    },
+    "PRODH": {
+     "orig": "ProductCategoryKey",
+     "ko": "상위 분류 키",
+     "description": "ZT179.PRODH 로 조인",
+     "type": "INTEGER"
+    }
+   }
+  },
+  "ZT179": {
+   "orig": "DimProductCategory",
+   "ko": "제품 분류",
+   "description": "4개: Bikes, Components, Clothing, Accessories.",
+   "rows": 4,
+   "columns": {
+    "PRODH": {
+     "orig": "ProductCategoryKey",
+     "ko": "분류 키",
+     "description": "기본 키",
+     "type": "INTEGER"
+    },
+    "VTEXT": {
+     "orig": "EnglishProductCategoryName",
+     "ko": "분류명",
+     "description": "Bikes, Components, Clothing, Accessories",
+     "type": "TEXT"
+    }
+   }
+  },
+  "ZKNA1": {
+   "orig": "DimCustomer",
+   "ko": "개인 고객 마스터",
+   "description": "인터넷 판매의 개인 고객. 이름·연락처는 개인정보라 싣지 않았다.",
+   "rows": 18484,
+   "columns": {
+    "KUNNR": {
+     "orig": "CustomerKey",
+     "ko": "고객 키",
+     "description": "기본 키",
+     "type": "INTEGER"
+    },
+    "ADRNR": {
+     "orig": "GeographyKey",
+     "ko": "주소 지역 키",
+     "description": "ZADRC.ADRNR 로 조인",
+     "type": "INTEGER"
+    },
+    "GBDAT": {
+     "orig": "BirthDate",
+     "ko": "생년월일",
+     "description": "YYYY-MM-DD",
+     "type": "TEXT"
+    },
+    "FAMST": {
+     "orig": "MaritalStatus",
+     "ko": "결혼 여부",
+     "description": "M = 기혼, S = 미혼",
+     "type": "TEXT"
+    },
+    "ZGESCH": {
+     "orig": "Gender",
+     "ko": "성별",
+     "description": "M = 남성, F = 여성",
+     "type": "TEXT"
+    },
+    "ZJEINK": {
+     "orig": "YearlyIncome",
+     "ko": "연 소득",
+     "description": "USD",
+     "type": "REAL"
+    },
+    "ZKINDER": {
+     "orig": "TotalChildren",
+     "ko": "자녀 수",
+     "description": "",
+     "type": "INTEGER"
+    },
+    "ZKINDH": {
+     "orig": "NumberChildrenAtHome",
+     "ko": "함께 사는 자녀 수",
+     "description": "",
+     "type": "INTEGER"
+    },
+    "ZBILD": {
+     "orig": "EnglishEducation",
+     "ko": "학력",
+     "description": "Bachelors, Graduate Degree …",
+     "type": "TEXT"
+    },
+    "ZBERUF": {
+     "orig": "EnglishOccupation",
+     "ko": "직업군",
+     "description": "Professional, Management …",
+     "type": "TEXT"
+    },
+    "ZEIGHM": {
+     "orig": "HouseOwnerFlag",
+     "ko": "주택 소유 여부",
+     "description": "1 = 소유, 0 = 아님",
+     "type": "TEXT"
+    },
+    "ZAUTOS": {
+     "orig": "NumberCarsOwned",
+     "ko": "보유 차량 수",
+     "description": "",
+     "type": "INTEGER"
+    },
+    "ERDAT": {
+     "orig": "DateFirstPurchase",
+     "ko": "첫 구매일",
+     "description": "YYYY-MM-DD",
+     "type": "TEXT"
+    },
+    "ZPENDL": {
+     "orig": "CommuteDistance",
+     "ko": "통근 거리",
+     "description": "0-1 Miles, 1-2 Miles, 10+ Miles …",
+     "type": "TEXT"
+    }
+   }
+  },
+  "ZADRC": {
+   "orig": "DimGeography",
+   "ko": "지역(주소) 마스터",
+   "description": "도시·주·국가. 고객과 리셀러가 ADRNR 로 참조한다.",
+   "rows": 655,
+   "columns": {
+    "ADRNR": {
+     "orig": "GeographyKey",
+     "ko": "지역 키",
+     "description": "기본 키",
+     "type": "INTEGER"
+    },
+    "ORT01": {
+     "orig": "City",
+     "ko": "도시",
+     "description": "",
+     "type": "TEXT"
+    },
+    "REGIO": {
+     "orig": "StateProvinceCode",
+     "ko": "주·도 코드",
+     "description": "",
+     "type": "TEXT"
+    },
+    "BEZEI": {
+     "orig": "StateProvinceName",
+     "ko": "주·도 이름",
+     "description": "",
+     "type": "TEXT"
+    },
+    "LAND1": {
+     "orig": "CountryRegionCode",
+     "ko": "국가 코드",
+     "description": "US, CA, AU, DE, FR, GB",
+     "type": "TEXT"
+    },
+    "LANDX": {
+     "orig": "EnglishCountryRegionName",
+     "ko": "국가명",
+     "description": "영문",
+     "type": "TEXT"
+    },
+    "PSTLZ": {
+     "orig": "PostalCode",
+     "ko": "우편번호",
+     "description": "",
+     "type": "TEXT"
+    },
+    "VKORG": {
+     "orig": "SalesTerritoryKey",
+     "ko": "판매 지역 키",
+     "description": "ZTVKO.VKORG 로 조인",
+     "type": "INTEGER"
+    }
+   }
+  },
+  "ZSCAL": {
+   "orig": "DimDate",
+   "ko": "날짜(달력)",
+   "description": "하루 = 1행. 회계연도(GJAHR)는 7월에 시작해 달력연도(ZKJAHR)와 다르다.",
+   "rows": 3652,
+   "columns": {
+    "DATUM": {
+     "orig": "DateKey",
+     "ko": "날짜 키",
+     "description": "YYYYMMDD 정수. 판매 실적의 ERDAT·VDATU·WADAT 와 조인",
+     "type": "INTEGER"
+    },
+    "ZDATE": {
+     "orig": "FullDateAlternateKey",
+     "ko": "날짜",
+     "description": "YYYY-MM-DD",
+     "type": "TEXT"
+    },
+    "WOTNR": {
+     "orig": "DayNumberOfWeek",
+     "ko": "요일 번호",
+     "description": "1 = 일요일 … 7 = 토요일",
+     "type": "INTEGER"
+    },
+    "ZTAGTX": {
+     "orig": "EnglishDayNameOfWeek",
+     "ko": "요일명",
+     "description": "영문",
+     "type": "TEXT"
+    },
+    "ZTAG": {
+     "orig": "DayNumberOfMonth",
+     "ko": "일",
+     "description": "1~31",
+     "type": "INTEGER"
+    },
+    "ZJTAG": {
+     "orig": "DayNumberOfYear",
+     "ko": "연중 일수",
+     "description": "1~366",
+     "type": "INTEGER"
+    },
+    "ZKWOCHE": {
+     "orig": "WeekNumberOfYear",
+     "ko": "연중 주차",
+     "description": "",
+     "type": "INTEGER"
+    },
+    "ZMONTX": {
+     "orig": "EnglishMonthName",
+     "ko": "월 이름",
+     "description": "영문",
+     "type": "TEXT"
+    },
+    "MONAT": {
+     "orig": "MonthNumberOfYear",
+     "ko": "월",
+     "description": "1~12(달력 기준)",
+     "type": "INTEGER"
+    },
+    "ZQUART": {
+     "orig": "CalendarQuarter",
+     "ko": "달력 분기",
+     "description": "1~4",
+     "type": "INTEGER"
+    },
+    "ZKJAHR": {
+     "orig": "CalendarYear",
+     "ko": "달력 연도",
+     "description": "'2013년'처럼 연도만 말하면 이 컬럼",
+     "type": "INTEGER"
+    },
+    "ZKHJ": {
+     "orig": "CalendarSemester",
+     "ko": "달력 반기",
+     "description": "1~2",
+     "type": "INTEGER"
+    },
+    "ZGQUART": {
+     "orig": "FiscalQuarter",
+     "ko": "회계 분기",
+     "description": "1~4(7월 시작)",
+     "type": "INTEGER"
+    },
+    "GJAHR": {
+     "orig": "FiscalYear",
+     "ko": "회계 연도",
+     "description": "7월 시작. '회계연도'라고 할 때만 사용",
+     "type": "INTEGER"
+    },
+    "ZGHJ": {
+     "orig": "FiscalSemester",
+     "ko": "회계 반기",
+     "description": "1~2",
+     "type": "INTEGER"
+    }
+   }
+  },
+  "ZTVKO": {
+   "orig": "DimSalesTerritory",
+   "ko": "판매 지역",
+   "description": "판매 조직(지역) 11개 + NA.",
+   "rows": 11,
+   "columns": {
+    "VKORG": {
+     "orig": "SalesTerritoryKey",
+     "ko": "판매 지역 키",
+     "description": "기본 키",
+     "type": "INTEGER"
+    },
+    "VTEXT": {
+     "orig": "SalesTerritoryRegion",
+     "ko": "판매 지역명",
+     "description": "Northwest, Canada, France …",
+     "type": "TEXT"
+    },
+    "LAND1": {
+     "orig": "SalesTerritoryCountry",
+     "ko": "국가",
+     "description": "United States, Canada …(국가명)",
+     "type": "TEXT"
+    },
+    "ZREGGRP": {
+     "orig": "SalesTerritoryGroup",
+     "ko": "대륙 그룹",
+     "description": "North America, Europe, Pacific",
+     "type": "TEXT"
+    }
+   }
+  },
+  "ZKNVV": {
+   "orig": "DimReseller",
+   "ko": "리셀러 마스터",
+   "description": "리셀러(자전거 매장 등) 1곳 = 1행.",
+   "rows": 701,
+   "columns": {
+    "KUNNR": {
+     "orig": "ResellerKey",
+     "ko": "리셀러 키",
+     "description": "기본 키",
+     "type": "INTEGER"
+    },
+    "ADRNR": {
+     "orig": "GeographyKey",
+     "ko": "지역 키",
+     "description": "ZADRC.ADRNR 로 조인",
+     "type": "INTEGER"
+    },
+    "KDGRP": {
+     "orig": "BusinessType",
+     "ko": "업태",
+     "description": "Value Added Reseller, Specialty Bike Shop, Warehouse",
+     "type": "TEXT"
+    },
+    "NAME1": {
+     "orig": "ResellerName",
+     "ko": "리셀러명",
+     "description": "",
+     "type": "TEXT"
+    },
+    "ZANZMA": {
+     "orig": "NumberEmployees",
+     "ko": "직원 수",
+     "description": "",
+     "type": "INTEGER"
+    },
+    "ZBESTF": {
+     "orig": "OrderFrequency",
+     "ko": "주문 주기",
+     "description": "A = 연간, S = 반기, Q = 분기",
+     "type": "TEXT"
+    },
+    "ZBESTM": {
+     "orig": "OrderMonth",
+     "ko": "주문 월",
+     "description": "",
+     "type": "INTEGER"
+    },
+    "ZERSTJ": {
+     "orig": "FirstOrderYear",
+     "ko": "첫 주문 연도",
+     "description": "",
+     "type": "INTEGER"
+    },
+    "ZLETZJ": {
+     "orig": "LastOrderYear",
+     "ko": "마지막 주문 연도",
+     "description": "",
+     "type": "INTEGER"
+    },
+    "SPART": {
+     "orig": "ProductLine",
+     "ko": "주력 제품군",
+     "description": "Road, Mountain, Touring",
+     "type": "TEXT"
+    },
+    "ZJUMS": {
+     "orig": "AnnualSales",
+     "ko": "연 매출",
+     "description": "USD(리셀러 자체 매출)",
+     "type": "REAL"
+    },
+    "BANKA": {
+     "orig": "BankName",
+     "ko": "거래 은행",
+     "description": "",
+     "type": "TEXT"
+    },
+    "ZZART": {
+     "orig": "MinPaymentType",
+     "ko": "최소 결제 유형",
+     "description": "",
+     "type": "INTEGER"
+    },
+    "ZZBETR": {
+     "orig": "MinPaymentAmount",
+     "ko": "최소 결제 금액",
+     "description": "USD",
+     "type": "REAL"
+    },
+    "ZJERL": {
+     "orig": "AnnualRevenue",
+     "ko": "연 수익",
+     "description": "USD",
+     "type": "REAL"
+    },
+    "ZGRJAHR": {
+     "orig": "YearOpened",
+     "ko": "개업 연도",
+     "description": "",
+     "type": "INTEGER"
+    }
+   }
+  },
+  "ZKONP": {
+   "orig": "DimPromotion",
+   "ko": "프로모션",
+   "description": "할인 행사. KNUMH = 1 은 할인 없음(No Discount).",
+   "rows": 16,
+   "columns": {
+    "KNUMH": {
+     "orig": "PromotionKey",
+     "ko": "프로모션 키",
+     "description": "기본 키",
+     "type": "INTEGER"
+    },
+    "ZAKTTX": {
+     "orig": "EnglishPromotionName",
+     "ko": "프로모션명",
+     "description": "영문",
+     "type": "TEXT"
+    },
+    "KBETR": {
+     "orig": "DiscountPct",
+     "ko": "할인율",
+     "description": "0~1 비율",
+     "type": "REAL"
+    },
+    "KSCHL": {
+     "orig": "EnglishPromotionType",
+     "ko": "프로모션 유형",
+     "description": "No Discount, Volume Discount, Seasonal Discount …",
+     "type": "TEXT"
+    },
+    "ZAKTKAT": {
+     "orig": "EnglishPromotionCategory",
+     "ko": "프로모션 대상",
+     "description": "No Discount, Reseller, Customer",
+     "type": "TEXT"
+    },
+    "DATAB": {
+     "orig": "StartDate",
+     "ko": "시작일",
+     "description": "",
+     "type": "TEXT"
+    },
+    "DATBI": {
+     "orig": "EndDate",
+     "ko": "종료일",
+     "description": "",
+     "type": "TEXT"
+    },
+    "ZMINMG": {
+     "orig": "MinQty",
+     "ko": "최소 수량",
+     "description": "",
+     "type": "INTEGER"
+    },
+    "ZMAXMG": {
+     "orig": "MaxQty",
+     "ko": "최대 수량",
+     "description": "",
+     "type": "INTEGER"
+    }
+   }
+  },
+  "ZTCURC": {
+   "orig": "DimCurrency",
+   "ko": "통화",
+   "description": "통화 코드표.",
+   "rows": 105,
+   "columns": {
+    "WAERK": {
+     "orig": "CurrencyKey",
+     "ko": "통화 키",
+     "description": "기본 키",
+     "type": "INTEGER"
+    },
+    "ISOCD": {
+     "orig": "CurrencyAlternateKey",
+     "ko": "ISO 통화 코드",
+     "description": "USD, EUR …",
+     "type": "TEXT"
+    },
+    "LTEXT": {
+     "orig": "CurrencyName",
+     "ko": "통화명",
+     "description": "",
+     "type": "TEXT"
+    }
+   }
+  }
+ }
+}

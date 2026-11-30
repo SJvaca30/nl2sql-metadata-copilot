@@ -1,0 +1,4 @@
+{"at": "2026-11-30 11:20:40", "question": "인터넷 판매 주문 건수는?", "reason": "ZKONP 테이블에 ZAKTKAT 컬럼이 없습니다.", "missing": ["ZSDWEB.KNUMH", "ZKONP.ZAKTKAT"]}
+{"at": "2026-11-30 11:23:48", "question": "리셀러 매출 상위 5곳의 이름과 매출은?", "reason": "ZKONP.KNUMH", "missing": ["ZKNVV.ZJERL", "ZTVKO.VTEXT", "ZKONP.KNUMH", "ZKONP.ZAKTKAT"]}
+{"at": "2026-11-30 11:37:57", "question": "여성 고객의 인터넷 매출 합계는?", "reason": "ZSDRSL.ZZZBETR", "missing": ["ZKNA1.KUNNR", "ZKNA1.ZGESCH", "ZSDRSL.ZZZBETR"]}
+{"at": "2026-11-30 11:39:48", "question": "현재 판매 중인 제품은 몇 개야?", "reason": "ZKNNV 테이블", "missing": ["ZKNNV.MATNR", "ZKNNV.ZERSTJ", "ZKNNV.ZLETZJ"]}

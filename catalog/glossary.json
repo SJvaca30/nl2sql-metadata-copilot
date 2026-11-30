@@ -1,0 +1,12 @@
+{
+ "rules": [
+  "매출·판매액은 순매출 NETWR(할인 후, 세금·운임 제외)을 뜻한다. 할인 전 금액은 BRTWR.",
+  "총이익(매출총이익) = NETWR - WAVWR(매출원가).",
+  "주문 건수 = COUNT(DISTINCT VBELN). 행 수는 주문 품목 수다.",
+  "전체 매출 = 인터넷(ZSDWEB) + 리셀러(ZSDRSL). 채널을 말하지 않으면 두 테이블을 합친다.",
+  "연도만 말하면 달력 연도 ZSCAL.ZKJAHR. '회계연도'라고 하면 ZSCAL.GJAHR(7월 시작).",
+  "날짜 조인: 판매 실적의 ERDAT(주문일) = ZSCAL.DATUM.",
+  "ZSDWEB.KUNNR 은 개인 고객(ZKNA1), ZSDRSL.KUNNR 은 리셀러(ZKNVV)다."
+ ],
+ "approved_by": "업무 담당자(시뮬레이션)"
+}

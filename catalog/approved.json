@@ -1,0 +1,929 @@
+{
+ "reviewer": "Claude(AI 코딩 도우미)가 데이터 담당자 역할로 정답표와 대조해 판정 (2026-11-30)",
+ "tables": {
+  "ZSDWEB": {
+   "ko": "인터넷 판매 실적",
+   "description": "온라인(웹) 채널 판매 주문 품목. 1행 = 주문 1건의 품목 1줄. 고객은 개인(ZKNA1).",
+   "columns": {
+    "MATNR": {
+     "ko": "품목번호",
+     "description": "품목의 고유한 식별자",
+     "codes": "",
+     "edited": false
+    },
+    "ERDAT": {
+     "ko": "주문일",
+     "description": "주문이 생성된 날짜",
+     "codes": "",
+     "edited": false
+    },
+    "VDATU": {
+     "ko": "납기일 키",
+     "description": "YYYYMMDD 정수. ZSCAL.DATUM 으로 조인",
+     "codes": "",
+     "edited": true
+    },
+    "WADAT": {
+     "ko": "출고일 키",
+     "description": "YYYYMMDD 정수. ZSCAL.DATUM 으로 조인",
+     "codes": "",
+     "edited": true
+    },
+    "KUNNR": {
+     "ko": "고객번호",
+     "description": "고객의 고유한 식별자",
+     "codes": "",
+     "edited": false
+    },
+    "KNUMH": {
+     "ko": "프로모션 키",
+     "description": "ZKONP.KNUMH 로 조인. 1 = 할인 없음",
+     "codes": "",
+     "edited": true
+    },
+    "WAERK": {
+     "ko": "통화코드",
+     "description": "거래가 이루어진 통화의 코드",
+     "codes": "",
+     "edited": false
+    },
+    "VKORG": {
+     "ko": "판매 지역 키",
+     "description": "ZTVKO.VKORG 로 조인",
+     "codes": "",
+     "edited": true
+    },
+    "VBELN": {
+     "ko": "판매 주문 번호",
+     "description": "주문 1건에 품목 여러 줄. 주문 건수는 COUNT(DISTINCT VBELN)",
+     "codes": "",
+     "edited": true
+    },
+    "POSNR": {
+     "ko": "품목위치",
+     "description": "주문 내에서의 품목의 위치",
+     "codes": "",
+     "edited": false
+    },
+    "AENNR": {
+     "ko": "개정 번호",
+     "description": "주문 변경 횟수",
+     "codes": "",
+     "edited": true
+    },
+    "KWMENG": {
+     "ko": "주문 수량",
+     "description": "단위: 개",
+     "codes": "",
+     "edited": true
+    },
+    "NETPR": {
+     "ko": "단가",
+     "description": "단위당 가격",
+     "codes": "",
+     "edited": false
+    },
+    "BRTWR": {
+     "ko": "총매출(할인 전)",
+     "description": "단가 × 수량. 할인 전 금액(USD)",
+     "codes": "",
+     "edited": true
+    },
+    "ZRABPZ": {
+     "ko": "할인율",
+     "description": "할인율",
+     "codes": "",
+     "edited": false
+    },
+    "ZRABAT": {
+     "ko": "할인금액",
+     "description": "할인금액",
+     "codes": "",
+     "edited": false
+    },
+    "STPRS": {
+     "ko": "제품 표준원가",
+     "description": "제품 1개 원가(USD)",
+     "codes": "",
+     "edited": true
+    },
+    "WAVWR": {
+     "ko": "매출원가",
+     "description": "표준원가 × 수량(USD)",
+     "codes": "",
+     "edited": true
+    },
+    "NETWR": {
+     "ko": "순매출",
+     "description": "할인 후 매출(USD). 세금·운임 제외. '매출'은 이 컬럼",
+     "codes": "",
+     "edited": true
+    },
+    "MWSBP": {
+     "ko": "세금",
+     "description": "USD",
+     "codes": "",
+     "edited": true
+    },
+    "ZFRACHT": {
+     "ko": "운송비",
+     "description": "운송비",
+     "codes": "",
+     "edited": false
+    }
+   }
+  },
+  "ZSDRSL": {
+   "ko": "리셀러 판매 실적",
+   "description": "리셀러(도매) 채널 판매 주문 품목. 1행 = 주문 품목 1줄. 고객은 리셀러(ZKNVV).",
+   "columns": {
+    "MATNR": {
+     "ko": "품목 코드",
+     "description": "주문된 품목의 코드입니다. SAP의 품목 코드로, ZMARA 테이블과 조인됩니다.",
+     "codes": "",
+     "edited": false
+    },
+    "ERDAT": {
+     "ko": "주문일",
+     "description": "주문이 이루어진 날짜입니다. SAP의 날짜 형식으로, ZSCAL 테이블과 조인됩니다.",
+     "codes": "",
+     "edited": false
+    },
+    "VDATU": {
+     "ko": "납기일 키",
+     "description": "YYYYMMDD 정수",
+     "codes": "",
+     "edited": true
+    },
+    "WADAT": {
+     "ko": "출고일 키",
+     "description": "YYYYMMDD 정수",
+     "codes": "",
+     "edited": true
+    },
+    "KUNNR": {
+     "ko": "고객 코드",
+     "description": "주문한 고객의 코드입니다. SAP의 고객 코드로, ZKNVV 테이블과 조인됩니다.",
+     "codes": "",
+     "edited": false
+    },
+    "PERNR": {
+     "ko": "사원 코드",
+     "description": "주문을 처리한 사원의 코드입니다. SAP의 사원 코드로, 추정됩니다.",
+     "codes": "",
+     "edited": false
+    },
+    "KNUMH": {
+     "ko": "프로모션 키",
+     "description": "ZKONP.KNUMH 로 조인",
+     "codes": "",
+     "edited": true
+    },
+    "WAERK": {
+     "ko": "통화 코드",
+     "description": "거래가 이루어진 통화의 코드입니다. SAP의 통화 코드로, ZTCURC 테이블과 조인됩니다.",
+     "codes": "",
+     "edited": false
+    },
+    "VKORG": {
+     "ko": "판매 지역 키",
+     "description": "ZTVKO.VKORG 로 조인",
+     "codes": "",
+     "edited": true
+    },
+    "VBELN": {
+     "ko": "판매 주문 번호",
+     "description": "주문 건수는 COUNT(DISTINCT VBELN)",
+     "codes": "",
+     "edited": true
+    },
+    "POSNR": {
+     "ko": "품목 줄 번호",
+     "description": "주문 내의 특정 품목의 줄 번호입니다. SAP의 품목 줄 번호로, 추정됩니다.",
+     "codes": "",
+     "edited": false
+    },
+    "AENNR": {
+     "ko": "개정 번호",
+     "description": "",
+     "codes": "",
+     "edited": true
+    },
+    "KWMENG": {
+     "ko": "주문 수량",
+     "description": "주문된 품목의 수량입니다. SAP의 수량 코드로, 추정됩니다.",
+     "codes": "",
+     "edited": false
+    },
+    "NETPR": {
+     "ko": "단가",
+     "description": "단일 품목의 단가입니다. SAP의 단가 코드로, 추정됩니다.",
+     "codes": "",
+     "edited": false
+    },
+    "BRTWR": {
+     "ko": "총매출(할인 전)",
+     "description": "USD",
+     "codes": "",
+     "edited": true
+    },
+    "ZRABPZ": {
+     "ko": "할인율",
+     "description": "주문에 적용된 할인율입니다. SAP의 할인율 코드로, 추정됩니다.",
+     "codes": "",
+     "edited": false
+    },
+    "ZRABAT": {
+     "ko": "할인 금액",
+     "description": "주문에 적용된 할인 금액입니다. SAP의 할인 금액 코드로, 추정됩니다.",
+     "codes": "",
+     "edited": false
+    },
+    "STPRS": {
+     "ko": "제품 표준원가",
+     "description": "USD",
+     "codes": "",
+     "edited": true
+    },
+    "WAVWR": {
+     "ko": "매출원가",
+     "description": "USD",
+     "codes": "",
+     "edited": true
+    },
+    "NETWR": {
+     "ko": "순매출",
+     "description": "할인 후 매출(USD). 세금·운임 제외",
+     "codes": "",
+     "edited": true
+    },
+    "MWSBP": {
+     "ko": "세금",
+     "description": "USD",
+     "codes": "",
+     "edited": true
+    },
+    "ZFRACHT": {
+     "ko": "운송비",
+     "description": "운송비입니다. SAP의 운송비 코드로, 추정됩니다.",
+     "codes": "",
+     "edited": false
+    }
+   }
+  },
+  "ZMARA": {
+   "ko": "제품 마스터",
+   "description": "제품 1개 = 1행(같은 제품의 가격 이력 행이 여러 개일 수 있음).",
+   "columns": {
+    "MATNR": {
+     "ko": "물건 번호",
+     "description": "물건의 고유한 식별 번호입니다.",
+     "codes": "",
+     "edited": false
+    },
+    "BISMT": {
+     "ko": "물건 식별 코드",
+     "description": "물건의 식별 코드입니다.",
+     "codes": "",
+     "edited": false
+    },
+    "MATKL": {
+     "ko": "제품 하위 분류 키",
+     "description": "ZT023.MATKL 로 조인",
+     "codes": "",
+     "edited": true
+    },
+    "GEWEI": {
+     "ko": "무게 단위",
+     "description": "LB, G",
+     "codes": "",
+     "edited": true
+    },
+    "MEINS": {
+     "ko": "크기 단위",
+     "description": "CM",
+     "codes": "",
+     "edited": true
+    },
+    "MAKTX": {
+     "ko": "물건 이름",
+     "description": "물건의 이름입니다.",
+     "codes": "",
+     "edited": false
+    },
+    "STPRS": {
+     "ko": "표준원가",
+     "description": "USD",
+     "codes": "",
+     "edited": true
+    },
+    "ZFERT": {
+     "ko": "완제품 여부",
+     "description": "1 = 판매용 완제품, 0 = 부품",
+     "codes": "",
+     "edited": true
+    },
+    "ZFARBE": {
+     "ko": "색상",
+     "description": "물건의 색상입니다.",
+     "codes": "",
+     "edited": false
+    },
+    "EISBE": {
+     "ko": "안전 재고",
+     "description": "개",
+     "codes": "",
+     "edited": true
+    },
+    "MINBE": {
+     "ko": "재주문점",
+     "description": "개",
+     "codes": "",
+     "edited": true
+    },
+    "ZLPREIS": {
+     "ko": "정가",
+     "description": "USD",
+     "codes": "",
+     "edited": true
+    },
+    "GROES": {
+     "ko": "사이즈",
+     "description": "물건의 사이즈입니다.",
+     "codes": "",
+     "edited": false
+    },
+    "ZGRBER": {
+     "ko": "사이즈 범위",
+     "description": "물건의 사이즈 범위입니다.",
+     "codes": "",
+     "edited": false
+    },
+    "BRGEW": {
+     "ko": "무게",
+     "description": "물건의 무게입니다.",
+     "codes": "",
+     "edited": false
+    },
+    "DZEIT": {
+     "ko": "제조 소요일",
+     "description": "일",
+     "codes": "",
+     "edited": true
+    },
+    "SPART": {
+     "ko": "제품 라인",
+     "description": "R = 로드, M = 산악, T = 투어링, S = 표준. 고정 길이라 값 끝에 공백이 붙는다('R ') → TRIM(SPART) = 'R'로 비교",
+     "codes": "",
+     "edited": true
+    },
+    "ZHPREIS": {
+     "ko": "딜러 가격",
+     "description": "USD",
+     "codes": "",
+     "edited": true
+    },
+    "ZKLASSE": {
+     "ko": "등급",
+     "description": "H = 고급, M = 중급, L = 보급. 값 끝 공백 → TRIM 으로 비교",
+     "codes": "",
+     "edited": true
+    },
+    "ZSTIL": {
+     "ko": "스타일",
+     "description": "W = 여성용, M = 남성용, U = 공용. 값 끝 공백 → TRIM 으로 비교",
+     "codes": "",
+     "edited": true
+    },
+    "ZMODELL": {
+     "ko": "모델",
+     "description": "물건의 모델입니다.",
+     "codes": "",
+     "edited": false
+    },
+    "ZLTEXT": {
+     "ko": "설명",
+     "description": "물건의 설명입니다.",
+     "codes": "",
+     "edited": false
+    },
+    "DATAB": {
+     "ko": "유효 시작일",
+     "description": "가격 이력 시작일",
+     "codes": "",
+     "edited": true
+    },
+    "DATBI": {
+     "ko": "유효 종료일",
+     "description": "NULL = 현재 유효",
+     "codes": "",
+     "edited": true
+    },
+    "MSTAE": {
+     "ko": "상태",
+     "description": "물건의 상태입니다.",
+     "codes": "",
+     "edited": false
+    }
+   }
+  },
+  "ZT023": {
+   "ko": "제품 하위 분류",
+   "description": "예: Mountain Bikes, Helmets.",
+   "columns": {
+    "MATKL": {
+     "ko": "하위 분류 키",
+     "description": "기본 키",
+     "codes": "",
+     "edited": true
+    },
+    "WGBEZ": {
+     "ko": "하위 분류명",
+     "description": "영문",
+     "codes": "",
+     "edited": true
+    },
+    "PRODH": {
+     "ko": "상위 분류 키",
+     "description": "ZT179.PRODH 로 조인",
+     "codes": "",
+     "edited": true
+    }
+   }
+  },
+  "ZT179": {
+   "ko": "제품 분류",
+   "description": "4개: Bikes, Components, Clothing, Accessories.",
+   "columns": {
+    "PRODH": {
+     "ko": "분류 키",
+     "description": "기본 키",
+     "codes": "",
+     "edited": true
+    },
+    "VTEXT": {
+     "ko": "제품 설명",
+     "description": "제품의 종류를 설명하는 텍스트입니다. (Accessories, Bikes, Clothing, Components)",
+     "codes": "",
+     "edited": false
+    }
+   }
+  },
+  "ZKNA1": {
+   "ko": "개인 고객 마스터",
+   "description": "인터넷 판매의 개인 고객. 이름·연락처는 개인정보라 싣지 않았다.",
+   "columns": {
+    "KUNNR": {
+     "ko": "고객 번호",
+     "description": "고객의 고유한 식별 번호입니다.",
+     "codes": "",
+     "edited": false
+    },
+    "ADRNR": {
+     "ko": "주소 번호",
+     "description": "고객의 주소를 식별하는 번호입니다.",
+     "codes": "",
+     "edited": false
+    },
+    "GBDAT": {
+     "ko": "생년월일",
+     "description": "고객의 생년월일입니다.",
+     "codes": "",
+     "edited": false
+    },
+    "FAMST": {
+     "ko": "가족 상태",
+     "description": "고객의 가족 상태를 나타냅니다.",
+     "codes": "M: 결혼, S: 미혼",
+     "edited": false
+    },
+    "ZGESCH": {
+     "ko": "성별",
+     "description": "고객의 성별을 나타냅니다.",
+     "codes": "M: 남성, F: 여성",
+     "edited": false
+    },
+    "ZJEINK": {
+     "ko": "연 소득",
+     "description": "USD",
+     "codes": "",
+     "edited": true
+    },
+    "ZKINDER": {
+     "ko": "자녀 수",
+     "description": "고객의 자녀 수를 나타냅니다.",
+     "codes": "",
+     "edited": false
+    },
+    "ZKINDH": {
+     "ko": "함께 사는 자녀 수",
+     "description": "",
+     "codes": "",
+     "edited": true
+    },
+    "ZBILD": {
+     "ko": "학력",
+     "description": "고객의 학력입니다.",
+     "codes": "",
+     "edited": false
+    },
+    "ZBERUF": {
+     "ko": "직업",
+     "description": "고객의 직업입니다.",
+     "codes": "",
+     "edited": false
+    },
+    "ZEIGHM": {
+     "ko": "주택 소유 여부",
+     "description": "1 = 소유, 0 = 아님",
+     "codes": "",
+     "edited": true
+    },
+    "ZAUTOS": {
+     "ko": "차량 수",
+     "description": "고객의 차량 수를 나타냅니다.",
+     "codes": "",
+     "edited": false
+    },
+    "ERDAT": {
+     "ko": "첫 구매일",
+     "description": "YYYY-MM-DD",
+     "codes": "",
+     "edited": true
+    },
+    "ZPENDL": {
+     "ko": "통근 거리",
+     "description": "0-1 Miles, 1-2 Miles, 10+ Miles …",
+     "codes": "",
+     "edited": true
+    }
+   }
+  },
+  "ZADRC": {
+   "ko": "지역(주소) 마스터",
+   "description": "도시·주·국가. 고객과 리셀러가 ADRNR 로 참조한다.",
+   "columns": {
+    "ADRNR": {
+     "ko": "주소 번호",
+     "description": "주소의 고유 번호입니다. (confidence: 1.0)",
+     "codes": "",
+     "edited": false
+    },
+    "ORT01": {
+     "ko": "도시",
+     "description": "주소의 도시 이름입니다. (confidence: 1.0)",
+     "codes": "",
+     "edited": false
+    },
+    "REGIO": {
+     "ko": "지역",
+     "description": "주소의 지역 코드입니다. (confidence: 1.0)",
+     "codes": "",
+     "edited": false
+    },
+    "BEZEI": {
+     "ko": "지역 이름",
+     "description": "주소의 지역 이름입니다. (confidence: 1.0)",
+     "codes": "",
+     "edited": false
+    },
+    "LAND1": {
+     "ko": "국가 코드",
+     "description": "주소의 국가 코드입니다. (confidence: 1.0)",
+     "codes": "",
+     "edited": false
+    },
+    "LANDX": {
+     "ko": "국가 이름",
+     "description": "주소의 국가 이름입니다. (confidence: 1.0)",
+     "codes": "",
+     "edited": false
+    },
+    "PSTLZ": {
+     "ko": "우편 번호",
+     "description": "주소의 우편 번호입니다. (confidence: 1.0)",
+     "codes": "",
+     "edited": false
+    },
+    "VKORG": {
+     "ko": "판매 지역 키",
+     "description": "ZTVKO.VKORG 로 조인",
+     "codes": "",
+     "edited": true
+    }
+   }
+  },
+  "ZSCAL": {
+   "ko": "날짜(달력)",
+   "description": "하루 = 1행. 회계연도(GJAHR)는 7월에 시작해 달력연도(ZKJAHR)와 다르다.",
+   "columns": {
+    "DATUM": {
+     "ko": "날짜",
+     "description": "2005년 1월 1일부터 2014년 12월 31일까지의 날짜",
+     "codes": "",
+     "edited": false
+    },
+    "ZDATE": {
+     "ko": "날짜",
+     "description": "2005년 1월 1일부터 2014년 12월 31일까지의 날짜",
+     "codes": "",
+     "edited": false
+    },
+    "WOTNR": {
+     "ko": "요일 번호",
+     "description": "1 = 일요일 … 7 = 토요일",
+     "codes": "",
+     "edited": true
+    },
+    "ZTAGTX": {
+     "ko": "요일",
+     "description": "요일",
+     "codes": "",
+     "edited": false
+    },
+    "ZTAG": {
+     "ko": "일",
+     "description": "1부터 31까지의 일",
+     "codes": "",
+     "edited": false
+    },
+    "ZJTAG": {
+     "ko": "연중 일수",
+     "description": "1~366",
+     "codes": "",
+     "edited": true
+    },
+    "ZKWOCHE": {
+     "ko": "주차",
+     "description": "1부터 53까지의 주차",
+     "codes": "",
+     "edited": false
+    },
+    "ZMONTX": {
+     "ko": "월",
+     "description": "월",
+     "codes": "",
+     "edited": false
+    },
+    "MONAT": {
+     "ko": "월",
+     "description": "1부터 12까지의 월",
+     "codes": "",
+     "edited": false
+    },
+    "ZQUART": {
+     "ko": "달력 분기",
+     "description": "1~4",
+     "codes": "",
+     "edited": true
+    },
+    "ZKJAHR": {
+     "ko": "달력 연도",
+     "description": "'2013년'처럼 연도만 말하면 이 컬럼",
+     "codes": "",
+     "edited": true
+    },
+    "ZKHJ": {
+     "ko": "달력 반기",
+     "description": "1~2",
+     "codes": "",
+     "edited": true
+    },
+    "ZGQUART": {
+     "ko": "회계 분기",
+     "description": "1~4(7월 시작)",
+     "codes": "",
+     "edited": true
+    },
+    "GJAHR": {
+     "ko": "회계 연도",
+     "description": "7월 시작. '회계연도'라고 할 때만 사용",
+     "codes": "",
+     "edited": true
+    },
+    "ZGHJ": {
+     "ko": "회계 반기",
+     "description": "1~2",
+     "codes": "",
+     "edited": true
+    }
+   }
+  },
+  "ZTVKO": {
+   "ko": "판매 지역",
+   "description": "판매 조직(지역) 11개 + NA.",
+   "columns": {
+    "VKORG": {
+     "ko": "영업 지역 코드",
+     "description": "영업 지역의 고유 코드입니다. (confidence: 1.0)",
+     "codes": "",
+     "edited": false
+    },
+    "VTEXT": {
+     "ko": "영업 지역 이름",
+     "description": "영업 지역의 이름입니다. (confidence: 1.0)",
+     "codes": "",
+     "edited": false
+    },
+    "LAND1": {
+     "ko": "국가",
+     "description": "United States, Canada …(국가명)",
+     "codes": "",
+     "edited": true
+    },
+    "ZREGGRP": {
+     "ko": "영업 지역 그룹",
+     "description": "영업 지역이 속한 그룹입니다. (confidence: 1.0)",
+     "codes": "",
+     "edited": false
+    }
+   }
+  },
+  "ZKNVV": {
+   "ko": "리셀러 마스터",
+   "description": "리셀러(자전거 매장 등) 1곳 = 1행.",
+   "columns": {
+    "KUNNR": {
+     "ko": "고객 번호",
+     "description": "고객의 고유 번호입니다. (고유값: 701)",
+     "codes": "",
+     "edited": false
+    },
+    "ADRNR": {
+     "ko": "주소 번호",
+     "description": "고객의 주소를 식별하는 번호입니다. (고유값: 510)",
+     "codes": "",
+     "edited": false
+    },
+    "KDGRP": {
+     "ko": "거래 그룹",
+     "description": "거래 그룹을 나타내는 코드입니다. (고유값: 3)",
+     "codes": "Value Added Reseller: 추가 가치 판매자, Warehouse: 창고, Specialty Bike Shop: 전문 자전거 쇼핑몰",
+     "edited": false
+    },
+    "NAME1": {
+     "ko": "업체 이름",
+     "description": "업체의 이름입니다. (고유값: 699)",
+     "codes": "",
+     "edited": false
+    },
+    "ZANZMA": {
+     "ko": "직원 수",
+     "description": "",
+     "codes": "",
+     "edited": true
+    },
+    "ZBESTF": {
+     "ko": "주문 주기",
+     "description": "A = 연간, S = 반기, Q = 분기",
+     "codes": "",
+     "edited": true
+    },
+    "ZBESTM": {
+     "ko": "주문 월",
+     "description": "",
+     "codes": "",
+     "edited": true
+    },
+    "ZERSTJ": {
+     "ko": "판매 시작 연도",
+     "description": "판매가 시작된 연도를 나타내는 코드입니다. (고유값: 4)",
+     "codes": "",
+     "edited": false
+    },
+    "ZLETZJ": {
+     "ko": "판매 종료 연도",
+     "description": "판매가 종료된 연도를 나타내는 코드입니다. (고유값: 3)",
+     "codes": "",
+     "edited": false
+    },
+    "SPART": {
+     "ko": "자전거 종류",
+     "description": "판매된 자전거의 종류를 나타내는 코드입니다. (고유값: 3)",
+     "codes": "Mountain: 산악 자전거, Touring: 여행 자전거, Road: 도로 자전거",
+     "edited": false
+    },
+    "ZJUMS": {
+     "ko": "연 매출",
+     "description": "USD(리셀러 자체 매출)",
+     "codes": "",
+     "edited": true
+    },
+    "BANKA": {
+     "ko": "은행",
+     "description": "거래를 진행한 은행을 나타내는 코드입니다. (고유값: 7)",
+     "codes": "Guardian Bank: 보호자 금융, International Bank: 국제 금융, International Security: 국제 보안, Primary Bank & Reserve: 주요 금융 및 예비, Primary International: 주요 국제, Reserve Security: 예비 보안",
+     "edited": false
+    },
+    "ZZART": {
+     "ko": "최소 결제 유형",
+     "description": "",
+     "codes": "",
+     "edited": true
+    },
+    "ZZBETR": {
+     "ko": "최소 결제 금액",
+     "description": "USD",
+     "codes": "",
+     "edited": true
+    },
+    "ZJERL": {
+     "ko": "연 수익",
+     "description": "USD",
+     "codes": "",
+     "edited": true
+    },
+    "ZGRJAHR": {
+     "ko": "개업 연도",
+     "description": "",
+     "codes": "",
+     "edited": true
+    }
+   }
+  },
+  "ZKONP": {
+   "ko": "프로모션",
+   "description": "할인 행사. KNUMH = 1 은 할인 없음(No Discount).",
+   "columns": {
+    "KNUMH": {
+     "ko": "판촉 번호",
+     "description": "판촉의 고유 번호입니다. (1~16)",
+     "codes": "",
+     "edited": false
+    },
+    "ZAKTTX": {
+     "ko": "판촉 설명",
+     "description": "판촉의 내용을 설명합니다. (Half-Price Pedal Sale~Volume Discount over 60)",
+     "codes": "",
+     "edited": false
+    },
+    "KBETR": {
+     "ko": "할인율",
+     "description": "0~1 비율",
+     "codes": "",
+     "edited": true
+    },
+    "KSCHL": {
+     "ko": "판촉 종류",
+     "description": "판촉의 종류를 나타냅니다. (Discontinued Product~Volume Discount)",
+     "codes": "",
+     "edited": false
+    },
+    "ZAKTKAT": {
+     "ko": "판촉 대상",
+     "description": "판촉의 대상이 고객인지 판매자인지 나타냅니다. (Customer~Reseller)",
+     "codes": "",
+     "edited": false
+    },
+    "DATAB": {
+     "ko": "판촉 시작일",
+     "description": "판촉이 시작된 날짜입니다. (2010-11-29~2013-10-29)",
+     "codes": "",
+     "edited": false
+    },
+    "DATBI": {
+     "ko": "판촉 종료일",
+     "description": "판촉이 종료된 날짜입니다. (2011-12-28~2014-06-30)",
+     "codes": "",
+     "edited": false
+    },
+    "ZMINMG": {
+     "ko": "판촉 최소 수량",
+     "description": "판촉에 포함되는 최소 수량입니다. (0~61)",
+     "codes": "",
+     "edited": false
+    },
+    "ZMAXMG": {
+     "ko": "판촉 최대 수량",
+     "description": "판촉에 포함되는 최대 수량입니다. (14~60)",
+     "codes": "",
+     "edited": false
+    }
+   }
+  },
+  "ZTCURC": {
+   "ko": "통화",
+   "description": "통화 코드표.",
+   "columns": {
+    "WAERK": {
+     "ko": "통화 코드",
+     "description": "통화의 코드를 나타냅니다. (confidence: 1.0)",
+     "codes": "",
+     "edited": false
+    },
+    "ISOCD": {
+     "ko": "ISO 통화 코드",
+     "description": "ISO 표준에 따른 통화 코드를 나타냅니다. (confidence: 1.0)",
+     "codes": "",
+     "edited": false
+    },
+    "LTEXT": {
+     "ko": "통화 설명",
+     "description": "통화의 설명을 나타냅니다. (confidence: 1.0)",
+     "codes": "",
+     "edited": false
+    }
+   }
+  }
+ }
+}

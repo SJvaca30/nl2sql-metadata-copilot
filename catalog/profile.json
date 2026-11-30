@@ -1,0 +1,5177 @@
+{
+ "tables": {
+  "ZADRC": {
+   "rows": 655,
+   "columns": {
+    "ADRNR": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 655,
+     "top_values": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       8,
+       1
+      ]
+     ],
+     "min": 1,
+     "max": 655,
+     "avg": 328.0
+    },
+    "ORT01": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 562,
+     "top_values": [
+      [
+       "'Berlin'",
+       14
+      ],
+      [
+       "'London'",
+       14
+      ],
+      [
+       "'Paris'",
+       13
+      ],
+      [
+       "'Burnaby'",
+       6
+      ],
+      [
+       "'Frankfurt am Main'",
+       4
+      ],
+      [
+       "'Montreal'",
+       4
+      ],
+      [
+       "'München'",
+       4
+      ],
+      [
+       "'Newton'",
+       4
+      ]
+     ],
+     "min": "Abingdon",
+     "max": "Zeeland"
+    },
+    "REGIO": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 71,
+     "top_values": [
+      [
+       "'CA'",
+       94
+      ],
+      [
+       "'ENG'",
+       53
+      ],
+      [
+       "'WA'",
+       42
+      ],
+      [
+       "'BC'",
+       29
+      ],
+      [
+       "'ON'",
+       26
+      ],
+      [
+       "'TX'",
+       23
+      ],
+      [
+       "'NSW'",
+       19
+      ],
+      [
+       "'OR'",
+       19
+      ]
+     ],
+     "min": "17",
+     "max": "WY"
+    },
+    "BEZEI": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 71,
+     "top_values": [
+      [
+       "'California'",
+       94
+      ],
+      [
+       "'England'",
+       53
+      ],
+      [
+       "'Washington'",
+       42
+      ],
+      [
+       "'British Columbia'",
+       29
+      ],
+      [
+       "'Ontario'",
+       26
+      ],
+      [
+       "'Texas'",
+       23
+      ],
+      [
+       "'New South Wales'",
+       19
+      ],
+      [
+       "'Oregon'",
+       19
+      ]
+     ],
+     "min": "Alabama",
+     "max": "Yveline"
+    },
+    "LAND1": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 6,
+     "top_values": [
+      [
+       "'US'",
+       376
+      ],
+      [
+       "'CA'",
+       73
+      ],
+      [
+       "'DE'",
+       65
+      ],
+      [
+       "'GB'",
+       53
+      ],
+      [
+       "'FR'",
+       48
+      ],
+      [
+       "'AU'",
+       40
+      ]
+     ],
+     "min": "AU",
+     "max": "US"
+    },
+    "LANDX": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 6,
+     "top_values": [
+      [
+       "'United States'",
+       376
+      ],
+      [
+       "'Canada'",
+       73
+      ],
+      [
+       "'Germany'",
+       65
+      ],
+      [
+       "'United Kingdom'",
+       53
+      ],
+      [
+       "'France'",
+       48
+      ],
+      [
+       "'Australia'",
+       40
+      ]
+     ],
+     "min": "Australia",
+     "max": "United States"
+    },
+    "PSTLZ": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 635,
+     "top_values": [
+      [
+       "'14197'",
+       3
+      ],
+      [
+       "'80074'",
+       3
+      ],
+      [
+       "'12171'",
+       2
+      ],
+      [
+       "'12311'",
+       2
+      ],
+      [
+       "'14111'",
+       2
+      ],
+      [
+       "'2036'",
+       2
+      ],
+      [
+       "'48001'",
+       2
+      ],
+      [
+       "'53131'",
+       2
+      ]
+     ],
+     "min": "01071",
+     "max": "YO15"
+    },
+    "VKORG": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 10,
+     "top_values": [
+      [
+       4,
+       127
+      ],
+      [
+       1,
+       83
+      ],
+      [
+       6,
+       73
+      ],
+      [
+       8,
+       65
+      ],
+      [
+       5,
+       64
+      ],
+      [
+       10,
+       53
+      ],
+      [
+       2,
+       51
+      ],
+      [
+       3,
+       51
+      ]
+     ],
+     "min": 1,
+     "max": 10,
+     "avg": 5.115
+    }
+   }
+  },
+  "ZKNA1": {
+   "rows": 18484,
+   "columns": {
+    "KUNNR": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 18484,
+     "top_values": [
+      [
+       11000,
+       1
+      ],
+      [
+       11001,
+       1
+      ],
+      [
+       11002,
+       1
+      ],
+      [
+       11003,
+       1
+      ],
+      [
+       11004,
+       1
+      ],
+      [
+       11005,
+       1
+      ],
+      [
+       11006,
+       1
+      ],
+      [
+       11007,
+       1
+      ]
+     ],
+     "min": 11000,
+     "max": 29483,
+     "avg": 20241.5
+    },
+    "ADRNR": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 336,
+     "top_values": [
+      [
+       311,
+       212
+      ],
+      [
+       612,
+       212
+      ],
+      [
+       536,
+       210
+      ],
+      [
+       609,
+       210
+      ],
+      [
+       307,
+       206
+      ],
+      [
+       299,
+       200
+      ],
+      [
+       302,
+       198
+      ],
+      [
+       298,
+       194
+      ]
+     ],
+     "min": 2,
+     "max": 654,
+     "avg": 257.956
+    },
+    "GBDAT": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 6139,
+     "top_values": [
+      [
+       "'1980-10-14'",
+       18
+      ],
+      [
+       "'1972-11-10'",
+       17
+      ],
+      [
+       "'1975-05-01'",
+       17
+      ],
+      [
+       "'1983-03-10'",
+       17
+      ],
+      [
+       "'1973-06-20'",
+       16
+      ],
+      [
+       "'1979-04-20'",
+       16
+      ],
+      [
+       "'1980-04-30'",
+       16
+      ],
+      [
+       "'1980-12-08'",
+       16
+      ]
+     ],
+     "min": "1916-02-10",
+     "max": "1986-06-25"
+    },
+    "FAMST": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 2,
+     "top_values": [
+      [
+       "'M'",
+       10011
+      ],
+      [
+       "'S'",
+       8473
+      ]
+     ],
+     "min": "M",
+     "max": "S"
+    },
+    "ZGESCH": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 2,
+     "top_values": [
+      [
+       "'M'",
+       9351
+      ],
+      [
+       "'F'",
+       9133
+      ]
+     ],
+     "min": "F",
+     "max": "M"
+    },
+    "ZJEINK": {
+     "type": "REAL",
+     "null_ratio": 0.0,
+     "distinct": 16,
+     "top_values": [
+      [
+       60000.0,
+       3127
+      ],
+      [
+       40000.0,
+       2747
+      ],
+      [
+       70000.0,
+       2349
+      ],
+      [
+       30000.0,
+       2287
+      ],
+      [
+       20000.0,
+       1767
+      ],
+      [
+       80000.0,
+       1342
+      ],
+      [
+       10000.0,
+       1155
+      ],
+      [
+       90000.0,
+       842
+      ]
+     ],
+     "min": 10000.0,
+     "max": 170000.0,
+     "avg": 57305.778
+    },
+    "ZKINDER": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 6,
+     "top_values": [
+      [
+       0,
+       5165
+      ],
+      [
+       2,
+       3779
+      ],
+      [
+       1,
+       3619
+      ],
+      [
+       4,
+       2303
+      ],
+      [
+       3,
+       2194
+      ],
+      [
+       5,
+       1424
+      ]
+     ],
+     "min": 0,
+     "max": 5,
+     "avg": 1.844
+    },
+    "ZKINDH": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 6,
+     "top_values": [
+      [
+       0,
+       11116
+      ],
+      [
+       1,
+       2460
+      ],
+      [
+       2,
+       1648
+      ],
+      [
+       3,
+       1204
+      ],
+      [
+       4,
+       1089
+      ],
+      [
+       5,
+       967
+      ]
+     ],
+     "min": 0,
+     "max": 5,
+     "avg": 1.004
+    },
+    "ZBILD": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 5,
+     "top_values": [
+      [
+       "'Bachelors'",
+       5356
+      ],
+      [
+       "'Partial College'",
+       5064
+      ],
+      [
+       "'High School'",
+       3294
+      ],
+      [
+       "'Graduate Degree'",
+       3189
+      ],
+      [
+       "'Partial High School'",
+       1581
+      ]
+     ],
+     "min": "Bachelors",
+     "max": "Partial High School"
+    },
+    "ZBERUF": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 5,
+     "top_values": [
+      [
+       "'Professional'",
+       5520
+      ],
+      [
+       "'Skilled Manual'",
+       4577
+      ],
+      [
+       "'Management'",
+       3075
+      ],
+      [
+       "'Clerical'",
+       2928
+      ],
+      [
+       "'Manual'",
+       2384
+      ]
+     ],
+     "min": "Clerical",
+     "max": "Skilled Manual"
+    },
+    "ZEIGHM": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 2,
+     "top_values": [
+      [
+       "'1'",
+       12502
+      ],
+      [
+       "'0'",
+       5982
+      ]
+     ],
+     "min": "0",
+     "max": "1"
+    },
+    "ZAUTOS": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 5,
+     "top_values": [
+      [
+       2,
+       6457
+      ],
+      [
+       1,
+       4883
+      ],
+      [
+       0,
+       4238
+      ],
+      [
+       3,
+       1645
+      ],
+      [
+       4,
+       1261
+      ]
+     ],
+     "min": 0,
+     "max": 4,
+     "avg": 1.503
+    },
+    "ERDAT": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 1124,
+     "top_values": [
+      [
+       "'2013-02-04'",
+       56
+      ],
+      [
+       "'2013-12-12'",
+       56
+      ],
+      [
+       "'2013-02-15'",
+       54
+      ],
+      [
+       "'2013-06-13'",
+       54
+      ],
+      [
+       "'2013-12-26'",
+       53
+      ],
+      [
+       "'2013-06-24'",
+       51
+      ],
+      [
+       "'2013-07-07'",
+       51
+      ],
+      [
+       "'2013-04-04'",
+       50
+      ]
+     ],
+     "min": "2010-12-29",
+     "max": "2014-01-28"
+    },
+    "ZPENDL": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 5,
+     "top_values": [
+      [
+       "'0-1 Miles'",
+       6310
+      ],
+      [
+       "'2-5 Miles'",
+       3234
+      ],
+      [
+       "'1-2 Miles'",
+       3232
+      ],
+      [
+       "'5-10 Miles'",
+       3214
+      ],
+      [
+       "'10+ Miles'",
+       2494
+      ]
+     ],
+     "min": "0-1 Miles",
+     "max": "5-10 Miles"
+    }
+   }
+  },
+  "ZKNVV": {
+   "rows": 701,
+   "columns": {
+    "KUNNR": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 701,
+     "top_values": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       8,
+       1
+      ]
+     ],
+     "min": 1,
+     "max": 701,
+     "avg": 351.0
+    },
+    "ADRNR": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 510,
+     "top_values": [
+      [
+       41,
+       11
+      ],
+      [
+       409,
+       10
+      ],
+      [
+       96,
+       9
+      ],
+      [
+       94,
+       7
+      ],
+      [
+       61,
+       6
+      ],
+      [
+       106,
+       6
+      ],
+      [
+       591,
+       6
+      ],
+      [
+       6,
+       5
+      ]
+     ],
+     "min": 1,
+     "max": 655,
+     "avg": 338.966
+    },
+    "KDGRP": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 3,
+     "top_values": [
+      [
+       "'Value Added Reseller'",
+       238
+      ],
+      [
+       "'Warehouse'",
+       232
+      ],
+      [
+       "'Specialty Bike Shop'",
+       231
+      ]
+     ],
+     "min": "Specialty Bike Shop",
+     "max": "Warehouse"
+    },
+    "NAME1": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 699,
+     "top_values": [
+      [
+       "'Friendly Bike Shop'",
+       2
+      ],
+      [
+       "'Sports Products Store'",
+       2
+      ],
+      [
+       "'A Bicycle Association'",
+       1
+      ],
+      [
+       "'A Bike Store'",
+       1
+      ],
+      [
+       "'A Cycle Shop'",
+       1
+      ],
+      [
+       "'A Great Bicycle Company'",
+       1
+      ],
+      [
+       "'A Typical Bike Shop'",
+       1
+      ],
+      [
+       "'Acceptable Sales & Service'",
+       1
+      ]
+     ],
+     "min": "A Bicycle Association",
+     "max": "eCommerce Bikes"
+    },
+    "ZANZMA": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 76,
+     "top_values": [
+      [
+       14,
+       20
+      ],
+      [
+       16,
+       20
+      ],
+      [
+       17,
+       20
+      ],
+      [
+       19,
+       20
+      ],
+      [
+       40,
+       20
+      ],
+      [
+       43,
+       20
+      ],
+      [
+       46,
+       20
+      ],
+      [
+       8,
+       19
+      ]
+     ],
+     "min": 2,
+     "max": 100,
+     "avg": 40.509
+    },
+    "ZBESTF": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 3,
+     "top_values": [
+      [
+       "'S'",
+       238
+      ],
+      [
+       "'Q'",
+       232
+      ],
+      [
+       "'A'",
+       231
+      ]
+     ],
+     "min": "A",
+     "max": "S"
+    },
+    "ZBESTM": {
+     "type": "INTEGER",
+     "null_ratio": 0.094,
+     "distinct": 12,
+     "top_values": [
+      [
+       5,
+       226
+      ],
+      [
+       6,
+       224
+      ],
+      [
+       4,
+       114
+      ],
+      [
+       3,
+       12
+      ],
+      [
+       11,
+       11
+      ],
+      [
+       2,
+       10
+      ],
+      [
+       12,
+       9
+      ],
+      [
+       8,
+       8
+      ]
+     ],
+     "min": 1,
+     "max": 12,
+     "avg": 5.372
+    },
+    "ZERSTJ": {
+     "type": "INTEGER",
+     "null_ratio": 0.094,
+     "distinct": 4,
+     "top_values": [
+      [
+       2011,
+       214
+      ],
+      [
+       2012,
+       211
+      ],
+      [
+       2013,
+       172
+      ],
+      [
+       2010,
+       38
+      ]
+     ],
+     "min": 2010,
+     "max": 2013,
+     "avg": 2011.814
+    },
+    "ZLETZJ": {
+     "type": "INTEGER",
+     "null_ratio": 0.094,
+     "distinct": 3,
+     "top_values": [
+      [
+       2013,
+       489
+      ],
+      [
+       2012,
+       90
+      ],
+      [
+       2011,
+       56
+      ]
+     ],
+     "min": 2011,
+     "max": 2013,
+     "avg": 2012.682
+    },
+    "SPART": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 3,
+     "top_values": [
+      [
+       "'Road'",
+       300
+      ],
+      [
+       "'Mountain'",
+       246
+      ],
+      [
+       "'Touring'",
+       155
+      ]
+     ],
+     "min": "Mountain",
+     "max": "Touring"
+    },
+    "ZJUMS": {
+     "type": "REAL",
+     "null_ratio": 0.0,
+     "distinct": 5,
+     "top_values": [
+      [
+       3000000.0,
+       204
+      ],
+      [
+       1500000.0,
+       192
+      ],
+      [
+       800000.0,
+       166
+      ],
+      [
+       300000.0,
+       87
+      ],
+      [
+       1000000.0,
+       52
+      ]
+     ],
+     "min": 300000.0,
+     "max": 3000000.0,
+     "avg": 1584736.091
+    },
+    "BANKA": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 7,
+     "top_values": [
+      [
+       "'Guardian Bank'",
+       101
+      ],
+      [
+       "'International Bank'",
+       100
+      ],
+      [
+       "'International Security'",
+       100
+      ],
+      [
+       "'Primary Bank & Reserve'",
+       100
+      ],
+      [
+       "'Primary International'",
+       100
+      ],
+      [
+       "'Reserve Security'",
+       100
+      ],
+      [
+       "'United Security'",
+       100
+      ]
+     ],
+     "min": "Guardian Bank",
+     "max": "United Security"
+    },
+    "ZZART": {
+     "type": "INTEGER",
+     "null_ratio": 0.188,
+     "distinct": 3,
+     "top_values": [
+      [
+       3,
+       191
+      ],
+      [
+       2,
+       190
+      ],
+      [
+       1,
+       188
+      ]
+     ],
+     "min": 1,
+     "max": 3,
+     "avg": 2.005
+    },
+    "ZZBETR": {
+     "type": "REAL",
+     "null_ratio": 0.728,
+     "distinct": 3,
+     "top_values": [
+      [
+       600.0,
+       148
+      ],
+      [
+       200.0,
+       22
+      ],
+      [
+       1000.0,
+       21
+      ]
+     ],
+     "min": 200.0,
+     "max": 1000.0,
+     "avg": 597.906
+    },
+    "ZJERL": {
+     "type": "REAL",
+     "null_ratio": 0.0,
+     "distinct": 5,
+     "top_values": [
+      [
+       300000.0,
+       204
+      ],
+      [
+       150000.0,
+       192
+      ],
+      [
+       80000.0,
+       166
+      ],
+      [
+       30000.0,
+       87
+      ],
+      [
+       100000.0,
+       52
+      ]
+     ],
+     "min": 30000.0,
+     "max": 300000.0,
+     "avg": 158473.609
+    },
+    "ZGRJAHR": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 32,
+     "top_values": [
+      [
+       2002,
+       33
+      ],
+      [
+       2003,
+       33
+      ],
+      [
+       1992,
+       32
+      ],
+      [
+       1996,
+       27
+      ],
+      [
+       1998,
+       27
+      ],
+      [
+       2000,
+       27
+      ],
+      [
+       1991,
+       26
+      ],
+      [
+       1994,
+       26
+      ]
+     ],
+     "min": 1974,
+     "max": 2005,
+     "avg": 1990.288
+    }
+   }
+  },
+  "ZKONP": {
+   "rows": 16,
+   "columns": {
+    "KNUMH": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 16,
+     "top_values": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       8,
+       1
+      ]
+     ],
+     "min": 1,
+     "max": 16,
+     "avg": 8.5
+    },
+    "ZAKTTX": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 16,
+     "top_values": [
+      [
+       "'Half-Price Pedal Sale'",
+       1
+      ],
+      [
+       "'LL Road Frame Sale'",
+       1
+      ],
+      [
+       "'Mountain Tire Sale'",
+       1
+      ],
+      [
+       "'Mountain-100 Clearance Sale'",
+       1
+      ],
+      [
+       "'Mountain-500 Silver Clearance Sale'",
+       1
+      ],
+      [
+       "'No Discount'",
+       1
+      ],
+      [
+       "'Road-650 Overstock'",
+       1
+      ],
+      [
+       "'Sport Helmet Discount-2002'",
+       1
+      ]
+     ],
+     "min": "Half-Price Pedal Sale",
+     "max": "Volume Discount over 60"
+    },
+    "KBETR": {
+     "type": "REAL",
+     "null_ratio": 0.0,
+     "distinct": 10,
+     "top_values": [
+      [
+       0.15,
+       3
+      ],
+      [
+       0.1,
+       2
+      ],
+      [
+       0.2,
+       2
+      ],
+      [
+       0.35,
+       2
+      ],
+      [
+       0.5,
+       2
+      ],
+      [
+       0.0,
+       1
+      ],
+      [
+       0.02,
+       1
+      ],
+      [
+       0.05,
+       1
+      ]
+     ],
+     "min": 0.0,
+     "max": 0.5,
+     "avg": 0.22
+    },
+    "KSCHL": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 6,
+     "top_values": [
+      [
+       "'Volume Discount'",
+       5
+      ],
+      [
+       "'Excess Inventory'",
+       3
+      ],
+      [
+       "'Seasonal Discount'",
+       3
+      ],
+      [
+       "'Discontinued Product'",
+       2
+      ],
+      [
+       "'New Product'",
+       2
+      ],
+      [
+       "'No Discount'",
+       1
+      ]
+     ],
+     "min": "Discontinued Product",
+     "max": "Volume Discount"
+    },
+    "ZAKTKAT": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 3,
+     "top_values": [
+      [
+       "'Reseller'",
+       13
+      ],
+      [
+       "'Customer'",
+       2
+      ],
+      [
+       "'No Discount'",
+       1
+      ]
+     ],
+     "min": "Customer",
+     "max": "Reseller"
+    },
+    "DATAB": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 8,
+     "top_values": [
+      [
+       "'2010-12-29 00:00:00.000'",
+       5
+      ],
+      [
+       "'2012-12-28 00:00:00.000'",
+       4
+      ],
+      [
+       "'2011-12-29 00:00:00.000'",
+       2
+      ],
+      [
+       "'2010-11-29 00:00:00.000'",
+       1
+      ],
+      [
+       "'2011-11-12 00:00:00.000'",
+       1
+      ],
+      [
+       "'2012-12-12 00:00:00.000'",
+       1
+      ],
+      [
+       "'2013-02-11 00:00:00.000'",
+       1
+      ],
+      [
+       "'2013-10-29 00:00:00.000'",
+       1
+      ]
+     ],
+     "min": "2010-11-29 00:00:00.000",
+     "max": "2013-10-29 00:00:00.000"
+    },
+    "DATBI": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 10,
+     "top_values": [
+      [
+       "'2013-12-28 00:00:00.000'",
+       6
+      ],
+      [
+       "'2013-03-29 00:00:00.000'",
+       2
+      ],
+      [
+       "'2011-12-28 00:00:00.000'",
+       1
+      ],
+      [
+       "'2012-01-28 00:00:00.000'",
+       1
+      ],
+      [
+       "'2012-02-28 00:00:00.000'",
+       1
+      ],
+      [
+       "'2013-01-27 00:00:00.000'",
+       1
+      ],
+      [
+       "'2013-02-11 00:00:00.000'",
+       1
+      ],
+      [
+       "'2013-02-26 00:00:00.000'",
+       1
+      ]
+     ],
+     "min": "2011-12-28 00:00:00.000",
+     "max": "2014-06-30 00:00:00.000"
+    },
+    "ZMINMG": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 6,
+     "top_values": [
+      [
+       0,
+       11
+      ],
+      [
+       11,
+       1
+      ],
+      [
+       15,
+       1
+      ],
+      [
+       25,
+       1
+      ],
+      [
+       41,
+       1
+      ],
+      [
+       61,
+       1
+      ]
+     ],
+     "min": 0,
+     "max": 61,
+     "avg": 9.562
+    },
+    "ZMAXMG": {
+     "type": "INTEGER",
+     "null_ratio": 0.75,
+     "distinct": 4,
+     "top_values": [
+      [
+       14,
+       1
+      ],
+      [
+       24,
+       1
+      ],
+      [
+       40,
+       1
+      ],
+      [
+       60,
+       1
+      ]
+     ],
+     "min": 14,
+     "max": 60,
+     "avg": 34.5
+    }
+   }
+  },
+  "ZMARA": {
+   "rows": 606,
+   "columns": {
+    "MATNR": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 606,
+     "top_values": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       8,
+       1
+      ]
+     ],
+     "min": 1,
+     "max": 606,
+     "avg": 303.5
+    },
+    "BISMT": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 504,
+     "top_values": [
+      [
+       "'CA-1098'",
+       3
+      ],
+      [
+       "'FR-M94B-38'",
+       3
+      ],
+      [
+       "'FR-M94B-42'",
+       3
+      ],
+      [
+       "'FR-M94B-46'",
+       3
+      ],
+      [
+       "'FR-M94S-38'",
+       3
+      ],
+      [
+       "'FR-M94S-42'",
+       3
+      ],
+      [
+       "'FR-M94S-46'",
+       3
+      ],
+      [
+       "'FR-R38B-44'",
+       3
+      ]
+     ],
+     "min": "AR-5381",
+     "max": "WB-H098"
+    },
+    "MATKL": {
+     "type": "INTEGER",
+     "null_ratio": 0.345,
+     "distinct": 37,
+     "top_values": [
+      [
+       14,
+       70
+      ],
+      [
+       2,
+       65
+      ],
+      [
+       12,
+       40
+      ],
+      [
+       1,
+       38
+      ],
+      [
+       3,
+       22
+      ],
+      [
+       16,
+       18
+      ],
+      [
+       21,
+       16
+      ],
+      [
+       4,
+       14
+      ]
+     ],
+     "min": 1,
+     "max": 37,
+     "avg": 12.128
+    },
+    "GEWEI": {
+     "type": "TEXT",
+     "null_ratio": 0.535,
+     "distinct": 2,
+     "top_values": [
+      [
+       "'LB '",
+       253
+      ],
+      [
+       "'G  '",
+       29
+      ]
+     ],
+     "min": "G  ",
+     "max": "LB "
+    },
+    "MEINS": {
+     "type": "TEXT",
+     "null_ratio": 0.583,
+     "distinct": 1,
+     "top_values": [
+      [
+       "'CM '",
+       253
+      ]
+     ],
+     "min": "CM ",
+     "max": "CM "
+    },
+    "MAKTX": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 504,
+     "top_values": [
+      [
+       "'AWC Logo Cap'",
+       3
+      ],
+      [
+       "'HL Mountain Frame - Black, 38'",
+       3
+      ],
+      [
+       "'HL Mountain Frame - Black, 42'",
+       3
+      ],
+      [
+       "'HL Mountain Frame - Black, 46'",
+       3
+      ],
+      [
+       "'HL Mountain Frame - Silver, 38'",
+       3
+      ],
+      [
+       "'HL Mountain Frame - Silver, 42'",
+       3
+      ],
+      [
+       "'HL Mountain Frame - Silver, 46'",
+       3
+      ],
+      [
+       "'HL Road Frame - Red, 44'",
+       3
+      ]
+     ],
+     "min": "AWC Logo Cap",
+     "max": "Women's Tights, S"
+    },
+    "STPRS": {
+     "type": "REAL",
+     "null_ratio": 0.348,
+     "distinct": 134,
+     "top_values": [
+      [
+       413.1463,
+       12
+      ],
+      [
+       486.7066,
+       12
+      ],
+      [
+       199.8519,
+       10
+      ],
+      [
+       461.4448,
+       10
+      ],
+      [
+       722.2568,
+       9
+      ],
+      [
+       868.6342,
+       9
+      ],
+      [
+       601.7437,
+       8
+      ],
+      [
+       1481.9379,
+       8
+      ]
+     ],
+     "min": 0.8565,
+     "max": 2171.2942,
+     "avg": 434.266
+    },
+    "ZFERT": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 2,
+     "top_values": [
+      [
+       1,
+       397
+      ],
+      [
+       0,
+       209
+      ]
+     ],
+     "min": 0,
+     "max": 1,
+     "avg": 0.655
+    },
+    "ZFARBE": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 10,
+     "top_values": [
+      [
+       "'NA'",
+       254
+      ],
+      [
+       "'Black'",
+       133
+      ],
+      [
+       "'Red'",
+       63
+      ],
+      [
+       "'Silver'",
+       52
+      ],
+      [
+       "'Yellow'",
+       46
+      ],
+      [
+       "'Blue'",
+       28
+      ],
+      [
+       "'Multi'",
+       18
+      ],
+      [
+       "'Silver/Black'",
+       7
+      ]
+     ],
+     "min": "Black",
+     "max": "Yellow"
+    },
+    "EISBE": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 6,
+     "top_values": [
+      [
+       500,
+       222
+      ],
+      [
+       1000,
+       156
+      ],
+      [
+       100,
+       125
+      ],
+      [
+       4,
+       73
+      ],
+      [
+       800,
+       25
+      ],
+      [
+       60,
+       5
+      ]
+     ],
+     "min": 4,
+     "max": 1000,
+     "avg": 495.201
+    },
+    "MINBE": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 6,
+     "top_values": [
+      [
+       375,
+       222
+      ],
+      [
+       750,
+       156
+      ],
+      [
+       75,
+       125
+      ],
+      [
+       3,
+       73
+      ],
+      [
+       600,
+       25
+      ],
+      [
+       45,
+       5
+      ]
+     ],
+     "min": 3,
+     "max": 750,
+     "avg": 371.401
+    },
+    "ZLPREIS": {
+     "type": "REAL",
+     "null_ratio": 0.348,
+     "distinct": 120,
+     "top_values": [
+      [
+       306.5636,
+       12
+      ],
+      [
+       337.22,
+       12
+      ],
+      [
+       699.0982,
+       12
+      ],
+      [
+       782.99,
+       12
+      ],
+      [
+       333.42,
+       10
+      ],
+      [
+       594.83,
+       10
+      ],
+      [
+       742.35,
+       10
+      ],
+      [
+       539.99,
+       9
+      ]
+     ],
+     "min": 2.29,
+     "max": 3578.27,
+     "avg": 747.662
+    },
+    "GROES": {
+     "type": "TEXT",
+     "null_ratio": 0.507,
+     "distinct": 18,
+     "top_values": [
+      [
+       "'44'",
+       40
+      ],
+      [
+       "'48'",
+       36
+      ],
+      [
+       "'52'",
+       25
+      ],
+      [
+       "'42'",
+       23
+      ],
+      [
+       "'58'",
+       22
+      ],
+      [
+       "'38'",
+       20
+      ],
+      [
+       "'62'",
+       19
+      ],
+      [
+       "'46'",
+       17
+      ]
+     ],
+     "min": "38",
+     "max": "XL"
+    },
+    "ZGRBER": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 11,
+     "top_values": [
+      [
+       "'NA'",
+       307
+      ],
+      [
+       "'42-46 CM'",
+       80
+      ],
+      [
+       "'48-52 CM'",
+       70
+      ],
+      [
+       "'54-58 CM'",
+       35
+      ],
+      [
+       "'60-62 CM'",
+       35
+      ],
+      [
+       "'38-40 CM'",
+       33
+      ],
+      [
+       "'L'",
+       14
+      ],
+      [
+       "'M'",
+       14
+      ]
+     ],
+     "min": "38-40 CM",
+     "max": "XL"
+    },
+    "BRGEW": {
+     "type": "REAL",
+     "null_ratio": 0.535,
+     "distinct": 127,
+     "top_values": [
+      [
+       2.3,
+       8
+      ],
+      [
+       2.36,
+       6
+      ],
+      [
+       2.68,
+       6
+      ],
+      [
+       2.72,
+       6
+      ],
+      [
+       2.84,
+       6
+      ],
+      [
+       2.12,
+       5
+      ],
+      [
+       2.16,
+       5
+      ],
+      [
+       2.2,
+       5
+      ]
+     ],
+     "min": 2.12,
+     "max": 1050.0,
+     "avg": 56.193
+    },
+    "DZEIT": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 4,
+     "top_values": [
+      [
+       0,
+       265
+      ],
+      [
+       1,
+       204
+      ],
+      [
+       4,
+       125
+      ],
+      [
+       2,
+       12
+      ]
+     ],
+     "min": 0,
+     "max": 4,
+     "avg": 1.201
+    },
+    "SPART": {
+     "type": "TEXT",
+     "null_ratio": 0.373,
+     "distinct": 4,
+     "top_values": [
+      [
+       "'R '",
+       162
+      ],
+      [
+       "'M '",
+       112
+      ],
+      [
+       "'S '",
+       54
+      ],
+      [
+       "'T '",
+       52
+      ]
+     ],
+     "min": "M ",
+     "max": "T "
+    },
+    "ZHPREIS": {
+     "type": "REAL",
+     "null_ratio": 0.348,
+     "distinct": 120,
+     "top_values": [
+      [
+       183.9382,
+       12
+      ],
+      [
+       202.332,
+       12
+      ],
+      [
+       419.4589,
+       12
+      ],
+      [
+       469.794,
+       12
+      ],
+      [
+       200.052,
+       10
+      ],
+      [
+       356.898,
+       10
+      ],
+      [
+       445.41,
+       10
+      ],
+      [
+       323.994,
+       9
+      ]
+     ],
+     "min": 1.374,
+     "max": 2146.962,
+     "avg": 448.597
+    },
+    "ZKLASSE": {
+     "type": "TEXT",
+     "null_ratio": 0.455,
+     "distinct": 3,
+     "top_values": [
+      [
+       "'L '",
+       129
+      ],
+      [
+       "'H '",
+       121
+      ],
+      [
+       "'M '",
+       80
+      ]
+     ],
+     "min": "H ",
+     "max": "M "
+    },
+    "ZSTIL": {
+     "type": "TEXT",
+     "null_ratio": 0.503,
+     "distinct": 3,
+     "top_values": [
+      [
+       "'U '",
+       256
+      ],
+      [
+       "'W '",
+       38
+      ],
+      [
+       "'M '",
+       7
+      ]
+     ],
+     "min": "M ",
+     "max": "W "
+    },
+    "ZMODELL": {
+     "type": "TEXT",
+     "null_ratio": 0.345,
+     "distinct": 119,
+     "top_values": [
+      [
+       "'LL Road Frame'",
+       30
+      ],
+      [
+       "'HL Road Frame'",
+       25
+      ],
+      [
+       "'Road-650'",
+       24
+      ],
+      [
+       "'HL Mountain Frame'",
+       22
+      ],
+      [
+       "'Road-250'",
+       13
+      ],
+      [
+       "'Long-Sleeve Logo Jersey'",
+       12
+      ],
+      [
+       "'Mountain-200'",
+       12
+      ],
+      [
+       "'LL Mountain Frame'",
+       10
+      ]
+     ],
+     "min": "All-Purpose Bike Stand",
+     "max": "Women's Tights"
+    },
+    "ZLTEXT": {
+     "type": "TEXT",
+     "null_ratio": 0.347,
+     "distinct": 114,
+     "top_values": [
+      [
+       "'The LL Frame provides a safe comfortable ride, while offering superior bump absorption in a value-priced aluminum frame.'",
+       30
+      ],
+      [
+       "'Our lightest and best quality aluminum frame made from the newest alloy; it is welded and heat-treated for strength. Our innovative design results in maximum comfort and performance.'",
+       25
+      ],
+      [
+       "\"Value-priced bike with many features of our top-of-the-line models. Has the same light, stiff frame, and the quick acceleration we're famous for.\"",
+       24
+      ],
+      [
+       "'Each frame is hand-crafted in our Bothell facility to the optimum diameter and wall-thickness required of a premium mountain frame. The heat-treated welded aluminum frame has a larger diameter tube that absorbs the bumps.'",
+       22
+      ],
+      [
+       "'Alluminum-alloy frame provides a light, stiff ride, whether you are racing in the velodrome or on a demanding club ride on country roads.'",
+       13
+      ],
+      [
+       "'Serious back-country riding. Perfect for all levels of competition. Uses the same HL Frame as the Mountain-100.'",
+       12
+      ],
+      [
+       "'Unisex long-sleeve AWC logo microfiber cycling jersey'",
+       12
+      ],
+      [
+       "'All-occasion value bike with our basic comfort and safety features. Offers wider, more stable tires for a ride around town or weekend trip.'",
+       10
+      ]
+     ],
+     "min": "A light yet stiff aluminum bar for long distance riding.",
+     "max": "Wraps to fit front and rear tires, carrier and 2 keys included."
+    },
+    "DATAB": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 4,
+     "top_values": [
+      [
+       "'2003-07-01 00:00:00.000'",
+       211
+      ],
+      [
+       "'2013-07-01 00:00:00.000'",
+       195
+      ],
+      [
+       "'2012-07-01 00:00:00.000'",
+       128
+      ],
+      [
+       "'2011-07-01 00:00:00.000'",
+       72
+      ]
+     ],
+     "min": "2003-07-01 00:00:00.000",
+     "max": "2013-07-01 00:00:00.000"
+    },
+    "DATBI": {
+     "type": "TEXT",
+     "null_ratio": 0.67,
+     "distinct": 2,
+     "top_values": [
+      [
+       "'2008-12-27 00:00:00.000'",
+       128
+      ],
+      [
+       "'2007-12-28 00:00:00.000'",
+       72
+      ]
+     ],
+     "min": "2007-12-28 00:00:00.000",
+     "max": "2008-12-27 00:00:00.000"
+    },
+    "MSTAE": {
+     "type": "TEXT",
+     "null_ratio": 0.33,
+     "distinct": 1,
+     "top_values": [
+      [
+       "'Current'",
+       406
+      ]
+     ],
+     "min": "Current",
+     "max": "Current"
+    }
+   }
+  },
+  "ZSCAL": {
+   "rows": 3652,
+   "columns": {
+    "DATUM": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 3652,
+     "top_values": [
+      [
+       20050101,
+       1
+      ],
+      [
+       20050102,
+       1
+      ],
+      [
+       20050103,
+       1
+      ],
+      [
+       20050104,
+       1
+      ],
+      [
+       20050105,
+       1
+      ],
+      [
+       20050106,
+       1
+      ],
+      [
+       20050107,
+       1
+      ],
+      [
+       20050108,
+       1
+      ]
+     ],
+     "min": 20050101,
+     "max": 20141231,
+     "avg": 20095670.821
+    },
+    "ZDATE": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 3652,
+     "top_values": [
+      [
+       "'2005-01-01'",
+       1
+      ],
+      [
+       "'2005-01-02'",
+       1
+      ],
+      [
+       "'2005-01-03'",
+       1
+      ],
+      [
+       "'2005-01-04'",
+       1
+      ],
+      [
+       "'2005-01-05'",
+       1
+      ],
+      [
+       "'2005-01-06'",
+       1
+      ],
+      [
+       "'2005-01-07'",
+       1
+      ],
+      [
+       "'2005-01-08'",
+       1
+      ]
+     ],
+     "min": "2005-01-01",
+     "max": "2014-12-31"
+    },
+    "WOTNR": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 7,
+     "top_values": [
+      [
+       1,
+       522
+      ],
+      [
+       2,
+       522
+      ],
+      [
+       3,
+       522
+      ],
+      [
+       4,
+       522
+      ],
+      [
+       7,
+       522
+      ],
+      [
+       5,
+       521
+      ],
+      [
+       6,
+       521
+      ]
+     ],
+     "min": 1,
+     "max": 7,
+     "avg": 3.999
+    },
+    "ZTAGTX": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 7,
+     "top_values": [
+      [
+       "'Monday'",
+       522
+      ],
+      [
+       "'Saturday'",
+       522
+      ],
+      [
+       "'Sunday'",
+       522
+      ],
+      [
+       "'Tuesday'",
+       522
+      ],
+      [
+       "'Wednesday'",
+       522
+      ],
+      [
+       "'Friday'",
+       521
+      ],
+      [
+       "'Thursday'",
+       521
+      ]
+     ],
+     "min": "Friday",
+     "max": "Wednesday"
+    },
+    "ZTAG": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 31,
+     "top_values": [
+      [
+       1,
+       120
+      ],
+      [
+       2,
+       120
+      ],
+      [
+       3,
+       120
+      ],
+      [
+       4,
+       120
+      ],
+      [
+       5,
+       120
+      ],
+      [
+       6,
+       120
+      ],
+      [
+       7,
+       120
+      ],
+      [
+       8,
+       120
+      ]
+     ],
+     "min": 1,
+     "max": 31,
+     "avg": 15.728
+    },
+    "ZJTAG": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 366,
+     "top_values": [
+      [
+       1,
+       10
+      ],
+      [
+       2,
+       10
+      ],
+      [
+       3,
+       10
+      ],
+      [
+       4,
+       10
+      ],
+      [
+       5,
+       10
+      ],
+      [
+       6,
+       10
+      ],
+      [
+       7,
+       10
+      ],
+      [
+       8,
+       10
+      ]
+     ],
+     "min": 1,
+     "max": 366,
+     "avg": 183.1
+    },
+    "ZKWOCHE": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 53,
+     "top_values": [
+      [
+       2,
+       70
+      ],
+      [
+       3,
+       70
+      ],
+      [
+       4,
+       70
+      ],
+      [
+       5,
+       70
+      ],
+      [
+       6,
+       70
+      ],
+      [
+       7,
+       70
+      ],
+      [
+       8,
+       70
+      ],
+      [
+       9,
+       70
+      ]
+     ],
+     "min": 1,
+     "max": 53,
+     "avg": 27.0
+    },
+    "ZMONTX": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 12,
+     "top_values": [
+      [
+       "'August'",
+       310
+      ],
+      [
+       "'December'",
+       310
+      ],
+      [
+       "'January'",
+       310
+      ],
+      [
+       "'July'",
+       310
+      ],
+      [
+       "'March'",
+       310
+      ],
+      [
+       "'May'",
+       310
+      ],
+      [
+       "'October'",
+       310
+      ],
+      [
+       "'April'",
+       300
+      ]
+     ],
+     "min": "April",
+     "max": "September"
+    },
+    "MONAT": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 12,
+     "top_values": [
+      [
+       1,
+       310
+      ],
+      [
+       3,
+       310
+      ],
+      [
+       5,
+       310
+      ],
+      [
+       7,
+       310
+      ],
+      [
+       8,
+       310
+      ],
+      [
+       10,
+       310
+      ],
+      [
+       12,
+       310
+      ],
+      [
+       4,
+       300
+      ]
+     ],
+     "min": 1,
+     "max": 12,
+     "avg": 6.524
+    },
+    "ZQUART": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 4,
+     "top_values": [
+      [
+       3,
+       920
+      ],
+      [
+       4,
+       920
+      ],
+      [
+       2,
+       910
+      ],
+      [
+       1,
+       902
+      ]
+     ],
+     "min": 1,
+     "max": 4,
+     "avg": 2.509
+    },
+    "ZKJAHR": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 10,
+     "top_values": [
+      [
+       2008,
+       366
+      ],
+      [
+       2012,
+       366
+      ],
+      [
+       2005,
+       365
+      ],
+      [
+       2006,
+       365
+      ],
+      [
+       2007,
+       365
+      ],
+      [
+       2009,
+       365
+      ],
+      [
+       2010,
+       365
+      ],
+      [
+       2011,
+       365
+      ]
+     ],
+     "min": 2005,
+     "max": 2014,
+     "avg": 2009.5
+    },
+    "ZKHJ": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 2,
+     "top_values": [
+      [
+       2,
+       1840
+      ],
+      [
+       1,
+       1812
+      ]
+     ],
+     "min": 1,
+     "max": 2,
+     "avg": 1.504
+    },
+    "ZGQUART": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 4,
+     "top_values": [
+      [
+       1,
+       920
+      ],
+      [
+       2,
+       920
+      ],
+      [
+       4,
+       910
+      ],
+      [
+       3,
+       902
+      ]
+     ],
+     "min": 1,
+     "max": 4,
+     "avg": 2.493
+    },
+    "GJAHR": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 10,
+     "top_values": [
+      [
+       2011,
+       550
+      ],
+      [
+       2010,
+       546
+      ],
+      [
+       2008,
+       366
+      ],
+      [
+       2006,
+       365
+      ],
+      [
+       2007,
+       365
+      ],
+      [
+       2009,
+       365
+      ],
+      [
+       2012,
+       365
+      ],
+      [
+       2013,
+       365
+      ]
+     ],
+     "min": 2005,
+     "max": 2014,
+     "avg": 2009.604
+    },
+    "ZGHJ": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 2,
+     "top_values": [
+      [
+       1,
+       1840
+      ],
+      [
+       2,
+       1812
+      ]
+     ],
+     "min": 1,
+     "max": 2,
+     "avg": 1.496
+    }
+   }
+  },
+  "ZSDRSL": {
+   "rows": 60855,
+   "columns": {
+    "MATNR": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 334,
+     "top_values": [
+      [
+       471,
+       514
+      ],
+      [
+       491,
+       495
+      ],
+      [
+       483,
+       468
+      ],
+      [
+       225,
+       460
+      ],
+      [
+       234,
+       451
+      ],
+      [
+       477,
+       444
+      ],
+      [
+       224,
+       442
+      ],
+      [
+       458,
+       437
+      ]
+     ],
+     "min": 212,
+     "max": 606,
+     "avg": 412.305
+    },
+    "ERDAT": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 40,
+     "top_values": [
+      [
+       20130228,
+       3760
+      ],
+      [
+       20130128,
+       3754
+      ],
+      [
+       20130530,
+       3029
+      ],
+      [
+       20131129,
+       3002
+      ],
+      [
+       20120129,
+       2964
+      ],
+      [
+       20130430,
+       2904
+      ],
+      [
+       20131029,
+       2845
+      ],
+      [
+       20120430,
+       2345
+      ]
+     ],
+     "min": 20101229,
+     "max": 20131129,
+     "avg": 20123606.36
+    },
+    "VDATU": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 36,
+     "top_values": [
+      [
+       20130312,
+       3760
+      ],
+      [
+       20130209,
+       3754
+      ],
+      [
+       20130611,
+       3029
+      ],
+      [
+       20131211,
+       3004
+      ],
+      [
+       20120210,
+       2964
+      ],
+      [
+       20130512,
+       2904
+      ],
+      [
+       20131110,
+       2847
+      ],
+      [
+       20120512,
+       2345
+      ]
+     ],
+     "min": 20110110,
+     "max": 20131211,
+     "avg": 20124300.725
+    },
+    "WADAT": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 36,
+     "top_values": [
+      [
+       20130307,
+       3760
+      ],
+      [
+       20130204,
+       3754
+      ],
+      [
+       20130606,
+       3029
+      ],
+      [
+       20131206,
+       3004
+      ],
+      [
+       20120205,
+       2964
+      ],
+      [
+       20130507,
+       2904
+      ],
+      [
+       20131105,
+       2847
+      ],
+      [
+       20120507,
+       2345
+      ]
+     ],
+     "min": 20110105,
+     "max": 20131206,
+     "avg": 20124295.725
+    },
+    "KUNNR": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 635,
+     "top_values": [
+      [
+       678,
+       530
+      ],
+      [
+       54,
+       482
+      ],
+      [
+       514,
+       451
+      ],
+      [
+       118,
+       446
+      ],
+      [
+       496,
+       441
+      ],
+      [
+       175,
+       440
+      ],
+      [
+       84,
+       436
+      ],
+      [
+       328,
+       436
+      ]
+     ],
+     "min": 1,
+     "max": 701,
+     "avg": 339.802
+    },
+    "PERNR": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 17,
+     "top_values": [
+      [
+       283,
+       7825
+      ],
+      [
+       282,
+       7107
+      ],
+      [
+       281,
+       7069
+      ],
+      [
+       291,
+       6738
+      ],
+      [
+       285,
+       5417
+      ],
+      [
+       287,
+       4545
+      ],
+      [
+       288,
+       4437
+      ],
+      [
+       292,
+       3419
+      ]
+     ],
+     "min": 272,
+     "max": 296,
+     "avg": 286.193
+    },
+    "KNUMH": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 12,
+     "top_values": [
+      [
+       1,
+       57573
+      ],
+      [
+       2,
+       1310
+      ],
+      [
+       3,
+       606
+      ],
+      [
+       13,
+       504
+      ],
+      [
+       14,
+       231
+      ],
+      [
+       16,
+       169
+      ],
+      [
+       7,
+       137
+      ],
+      [
+       8,
+       98
+      ]
+     ],
+     "min": 1,
+     "max": 16,
+     "avg": 1.283
+    },
+    "WAERK": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 5,
+     "top_values": [
+      [
+       100,
+       41883
+      ],
+      [
+       19,
+       11444
+      ],
+      [
+       98,
+       3520
+      ],
+      [
+       36,
+       2295
+      ],
+      [
+       6,
+       1713
+      ]
+     ],
+     "min": 6,
+     "max": 100,
+     "avg": 79.592
+    },
+    "VKORG": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 10,
+     "top_values": [
+      [
+       4,
+       13379
+      ],
+      [
+       6,
+       11444
+      ],
+      [
+       1,
+       7872
+      ],
+      [
+       5,
+       5937
+      ],
+      [
+       3,
+       5812
+      ],
+      [
+       2,
+       5809
+      ],
+      [
+       7,
+       3530
+      ],
+      [
+       10,
+       3520
+      ]
+     ],
+     "min": 1,
+     "max": 10,
+     "avg": 4.582
+    },
+    "VBELN": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 3796,
+     "top_values": [
+      [
+       "'SO51721'",
+       72
+      ],
+      [
+       "'SO51739'",
+       72
+      ],
+      [
+       "'SO51160'",
+       71
+      ],
+      [
+       "'SO53465'",
+       71
+      ],
+      [
+       "'SO47355'",
+       68
+      ],
+      [
+       "'SO51120'",
+       67
+      ],
+      [
+       "'SO57046'",
+       67
+      ],
+      [
+       "'SO47395'",
+       66
+      ]
+     ],
+     "min": "SO43659",
+     "max": "SO71952"
+    },
+    "POSNR": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 72,
+     "top_values": [
+      [
+       1,
+       3789
+      ],
+      [
+       2,
+       3209
+      ],
+      [
+       3,
+       2919
+      ],
+      [
+       4,
+       2672
+      ],
+      [
+       5,
+       2459
+      ],
+      [
+       6,
+       2316
+      ],
+      [
+       7,
+       2195
+      ],
+      [
+       8,
+       2076
+      ]
+     ],
+     "min": 1,
+     "max": 72,
+     "avg": 16.42
+    },
+    "AENNR": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 2,
+     "top_values": [
+      [
+       1,
+       60805
+      ],
+      [
+       2,
+       50
+      ]
+     ],
+     "min": 1,
+     "max": 2,
+     "avg": 1.001
+    },
+    "KWMENG": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 41,
+     "top_values": [
+      [
+       1,
+       14532
+      ],
+      [
+       2,
+       14177
+      ],
+      [
+       3,
+       10052
+      ],
+      [
+       4,
+       7488
+      ],
+      [
+       5,
+       4382
+      ],
+      [
+       6,
+       3297
+      ],
+      [
+       7,
+       1735
+      ],
+      [
+       8,
+       1521
+      ]
+     ],
+     "min": 1,
+     "max": 44,
+     "avg": 3.523
+    },
+    "NETPR": {
+     "type": "REAL",
+     "null_ratio": 0.0,
+     "distinct": 233,
+     "top_values": [
+      [
+       469.794,
+       2969
+      ],
+      [
+       419.4589,
+       2198
+      ],
+      [
+       28.8404,
+       1593
+      ],
+      [
+       323.994,
+       1590
+      ],
+      [
+       20.1865,
+       1493
+      ],
+      [
+       1430.442,
+       1461
+      ],
+      [
+       1466.01,
+       1417
+      ],
+      [
+       445.41,
+       1390
+      ]
+     ],
+     "min": 1.3282,
+     "max": 2146.962,
+     "avg": 444.431
+    },
+    "BRTWR": {
+     "type": "REAL",
+     "null_ratio": 0.0,
+     "distinct": 1406,
+     "top_values": [
+      [
+       419.4589,
+       789
+      ],
+      [
+       939.588,
+       674
+      ],
+      [
+       838.9178,
+       657
+      ],
+      [
+       469.794,
+       649
+      ],
+      [
+       1409.382,
+       598
+      ],
+      [
+       445.41,
+       508
+      ],
+      [
+       323.994,
+       500
+      ],
+      [
+       1430.442,
+       487
+      ]
+     ],
+     "min": 1.374,
+     "max": 30992.91,
+     "avg": 1330.673
+    },
+    "ZRABPZ": {
+     "type": "REAL",
+     "null_ratio": 0.0,
+     "distinct": 9,
+     "top_values": [
+      [
+       0.0,
+       57573
+      ],
+      [
+       0.02,
+       1310
+      ],
+      [
+       0.05,
+       606
+      ],
+      [
+       0.15,
+       590
+      ],
+      [
+       0.2,
+       231
+      ],
+      [
+       0.1,
+       178
+      ],
+      [
+       0.4,
+       169
+      ],
+      [
+       0.35,
+       137
+      ]
+     ],
+     "min": 0.0,
+     "max": 0.4,
+     "avg": 0.006
+    },
+    "ZRABAT": {
+     "type": "REAL",
+     "null_ratio": 0.0,
+     "distinct": 514,
+     "top_values": [
+      [
+       0.0,
+       57573
+      ],
+      [
+       50.1086,
+       166
+      ],
+      [
+       100.2173,
+       124
+      ],
+      [
+       190.7256,
+       70
+      ],
+      [
+       150.3259,
+       67
+      ],
+      [
+       381.4512,
+       62
+      ],
+      [
+       45.1992,
+       61
+      ],
+      [
+       90.3984,
+       53
+      ]
+     ],
+     "min": 0.0,
+     "max": 4005.2376,
+     "avg": 8.668
+    },
+    "STPRS": {
+     "type": "REAL",
+     "null_ratio": 0.0,
+     "distinct": 115,
+     "top_values": [
+      [
+       486.7066,
+       3129
+      ],
+      [
+       413.1463,
+       2204
+      ],
+      [
+       461.4448,
+       1903
+      ],
+      [
+       1481.9379,
+       1725
+      ],
+      [
+       41.5723,
+       1237
+      ],
+      [
+       13.0863,
+       1095
+      ],
+      [
+       13.8782,
+       1029
+      ],
+      [
+       26.1763,
+       1017
+      ]
+     ],
+     "min": 0.8565,
+     "max": 2171.2942,
+     "avg": 438.646
+    },
+    "WAVWR": {
+     "type": "REAL",
+     "null_ratio": 0.0,
+     "distinct": 1444,
+     "top_values": [
+      [
+       413.1463,
+       789
+      ],
+      [
+       973.4132,
+       675
+      ],
+      [
+       461.4448,
+       674
+      ],
+      [
+       826.2926,
+       657
+      ],
+      [
+       486.7066,
+       650
+      ],
+      [
+       1460.1198,
+       610
+      ],
+      [
+       1481.9379,
+       557
+      ],
+      [
+       922.8896,
+       500
+      ]
+     ],
+     "min": 0.8565,
+     "max": 38530.3854,
+     "avg": 1314.274
+    },
+    "NETWR": {
+     "type": "REAL",
+     "null_ratio": 0.0,
+     "distinct": 1423,
+     "top_values": [
+      [
+       419.4589,
+       789
+      ],
+      [
+       939.588,
+       665
+      ],
+      [
+       838.9178,
+       657
+      ],
+      [
+       469.794,
+       639
+      ],
+      [
+       1409.382,
+       596
+      ],
+      [
+       445.41,
+       508
+      ],
+      [
+       323.994,
+       500
+      ],
+      [
+       1430.442,
+       487
+      ]
+     ],
+     "min": 1.374,
+     "max": 27893.619,
+     "avg": 1322.005
+    },
+    "MWSBP": {
+     "type": "REAL",
+     "null_ratio": 0.0,
+     "distinct": 1421,
+     "top_values": [
+      [
+       33.5567,
+       789
+      ],
+      [
+       75.167,
+       665
+      ],
+      [
+       67.1134,
+       657
+      ],
+      [
+       37.5835,
+       639
+      ],
+      [
+       112.7506,
+       596
+      ],
+      [
+       35.6328,
+       508
+      ],
+      [
+       25.9195,
+       500
+      ],
+      [
+       114.4354,
+       487
+      ]
+     ],
+     "min": 0.1099,
+     "max": 2231.4895,
+     "avg": 105.76
+    },
+    "ZFRACHT": {
+     "type": "REAL",
+     "null_ratio": 0.0,
+     "distinct": 1416,
+     "top_values": [
+      [
+       10.4865,
+       789
+      ],
+      [
+       23.4897,
+       665
+      ],
+      [
+       20.9729,
+       657
+      ],
+      [
+       11.7449,
+       639
+      ],
+      [
+       35.2346,
+       596
+      ],
+      [
+       11.1353,
+       508
+      ],
+      [
+       8.0999,
+       500
+      ],
+      [
+       35.7611,
+       487
+      ]
+     ],
+     "min": 0.0344,
+     "max": 697.3405,
+     "avg": 33.05
+    }
+   }
+  },
+  "ZSDWEB": {
+   "rows": 60398,
+   "columns": {
+    "MATNR": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 158,
+     "top_values": [
+      [
+       477,
+       4244
+      ],
+      [
+       480,
+       3191
+      ],
+      [
+       528,
+       3095
+      ],
+      [
+       529,
+       2376
+      ],
+      [
+       214,
+       2230
+      ],
+      [
+       225,
+       2190
+      ],
+      [
+       222,
+       2125
+      ],
+      [
+       485,
+       2121
+      ]
+     ],
+     "min": 214,
+     "max": 606,
+     "avg": 437.558
+    },
+    "ERDAT": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 1124,
+     "top_values": [
+      [
+       20131212,
+       263
+      ],
+      [
+       20131001,
+       246
+      ],
+      [
+       20130605,
+       241
+      ],
+      [
+       20131209,
+       238
+      ],
+      [
+       20130819,
+       237
+      ],
+      [
+       20131205,
+       227
+      ],
+      [
+       20131215,
+       222
+      ],
+      [
+       20131029,
+       220
+      ]
+     ],
+     "min": 20101229,
+     "max": 20140128,
+     "avg": 20129734.933
+    },
+    "VDATU": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 1124,
+     "top_values": [
+      [
+       20131224,
+       263
+      ],
+      [
+       20131013,
+       246
+      ],
+      [
+       20130617,
+       241
+      ],
+      [
+       20131221,
+       238
+      ],
+      [
+       20130831,
+       237
+      ],
+      [
+       20131217,
+       227
+      ],
+      [
+       20131227,
+       222
+      ],
+      [
+       20131110,
+       220
+      ]
+     ],
+     "min": 20110110,
+     "max": 20140209,
+     "avg": 20130104.166
+    },
+    "WADAT": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 1124,
+     "top_values": [
+      [
+       20131219,
+       263
+      ],
+      [
+       20131008,
+       246
+      ],
+      [
+       20130612,
+       241
+      ],
+      [
+       20131216,
+       238
+      ],
+      [
+       20130826,
+       237
+      ],
+      [
+       20131212,
+       227
+      ],
+      [
+       20131222,
+       222
+      ],
+      [
+       20131105,
+       220
+      ]
+     ],
+     "min": 20110105,
+     "max": 20140204,
+     "avg": 20129938.434
+    },
+    "KUNNR": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 18484,
+     "top_values": [
+      [
+       11185,
+       68
+      ],
+      [
+       11300,
+       67
+      ],
+      [
+       11277,
+       65
+      ],
+      [
+       11262,
+       63
+      ],
+      [
+       11287,
+       62
+      ],
+      [
+       11176,
+       60
+      ],
+      [
+       11091,
+       59
+      ],
+      [
+       11331,
+       58
+      ]
+     ],
+     "min": 11000,
+     "max": 29483,
+     "avg": 18841.685
+    },
+    "KNUMH": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 4,
+     "top_values": [
+      [
+       1,
+       58247
+      ],
+      [
+       2,
+       2118
+      ],
+      [
+       13,
+       20
+      ],
+      [
+       14,
+       13
+      ]
+     ],
+     "min": 1,
+     "max": 14,
+     "avg": 1.042
+    },
+    "WAERK": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 6,
+     "top_values": [
+      [
+       100,
+       33400
+      ],
+      [
+       6,
+       12988
+      ],
+      [
+       19,
+       7135
+      ],
+      [
+       98,
+       6740
+      ],
+      [
+       29,
+       76
+      ],
+      [
+       39,
+       59
+      ]
+     ],
+     "min": 6,
+     "max": 100,
+     "avg": 69.845
+    },
+    "VKORG": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 10,
+     "top_values": [
+      [
+       9,
+       13345
+      ],
+      [
+       4,
+       12265
+      ],
+      [
+       1,
+       8993
+      ],
+      [
+       6,
+       7620
+      ],
+      [
+       10,
+       6906
+      ],
+      [
+       8,
+       5625
+      ],
+      [
+       7,
+       5558
+      ],
+      [
+       5,
+       39
+      ]
+     ],
+     "min": 1,
+     "max": 10,
+     "avg": 6.244
+    },
+    "VBELN": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 27659,
+     "top_values": [
+      [
+       "'SO58845'",
+       8
+      ],
+      [
+       "'SO70714'",
+       8
+      ],
+      [
+       "'SO72656'",
+       8
+      ],
+      [
+       "'SO51555'",
+       7
+      ],
+      [
+       "'SO54042'",
+       7
+      ],
+      [
+       "'SO54784'",
+       7
+      ],
+      [
+       "'SO58572'",
+       7
+      ],
+      [
+       "'SO60233'",
+       7
+      ]
+     ],
+     "min": "SO43697",
+     "max": "SO75123"
+    },
+    "POSNR": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 8,
+     "top_values": [
+      [
+       1,
+       27659
+      ],
+      [
+       2,
+       17991
+      ],
+      [
+       3,
+       9828
+      ],
+      [
+       4,
+       3958
+      ],
+      [
+       5,
+       820
+      ],
+      [
+       6,
+       124
+      ],
+      [
+       7,
+       15
+      ],
+      [
+       8,
+       3
+      ]
+     ],
+     "min": 1,
+     "max": 8,
+     "avg": 1.886
+    },
+    "AENNR": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 1,
+     "top_values": [
+      [
+       1,
+       60398
+      ]
+     ],
+     "min": 1,
+     "max": 1,
+     "avg": 1.0
+    },
+    "KWMENG": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 1,
+     "top_values": [
+      [
+       1,
+       60398
+      ]
+     ],
+     "min": 1,
+     "max": 1,
+     "avg": 1.0
+    },
+    "NETPR": {
+     "type": "REAL",
+     "null_ratio": 0.0,
+     "distinct": 42,
+     "top_values": [
+      [
+       4.99,
+       8827
+      ],
+      [
+       34.99,
+       6440
+      ],
+      [
+       8.99,
+       4470
+      ],
+      [
+       2.29,
+       3191
+      ],
+      [
+       3.99,
+       2376
+      ],
+      [
+       21.98,
+       2121
+      ],
+      [
+       9.99,
+       2025
+      ],
+      [
+       24.99,
+       1788
+      ]
+     ],
+     "min": 2.29,
+     "max": 3578.27,
+     "avg": 486.087
+    },
+    "BRTWR": {
+     "type": "REAL",
+     "null_ratio": 0.0,
+     "distinct": 42,
+     "top_values": [
+      [
+       4.99,
+       8827
+      ],
+      [
+       34.99,
+       6440
+      ],
+      [
+       8.99,
+       4470
+      ],
+      [
+       2.29,
+       3191
+      ],
+      [
+       3.99,
+       2376
+      ],
+      [
+       21.98,
+       2121
+      ],
+      [
+       9.99,
+       2025
+      ],
+      [
+       24.99,
+       1788
+      ]
+     ],
+     "min": 2.29,
+     "max": 3578.27,
+     "avg": 486.087
+    },
+    "ZRABPZ": {
+     "type": "REAL",
+     "null_ratio": 0.0,
+     "distinct": 1,
+     "top_values": [
+      [
+       0.0,
+       60398
+      ]
+     ],
+     "min": 0.0,
+     "max": 0.0,
+     "avg": 0.0
+    },
+    "ZRABAT": {
+     "type": "REAL",
+     "null_ratio": 0.0,
+     "distinct": 1,
+     "top_values": [
+      [
+       0.0,
+       60398
+      ]
+     ],
+     "min": 0.0,
+     "max": 0.0,
+     "avg": 0.0
+    },
+    "STPRS": {
+     "type": "REAL",
+     "null_ratio": 0.0,
+     "distinct": 45,
+     "top_values": [
+      [
+       1.8663,
+       8827
+      ],
+      [
+       13.0863,
+       6440
+      ],
+      [
+       0.8565,
+       3191
+      ],
+      [
+       1.4923,
+       2376
+      ],
+      [
+       3.3623,
+       2280
+      ],
+      [
+       6.9223,
+       2190
+      ],
+      [
+       8.2205,
+       2121
+      ],
+      [
+       3.7363,
+       2025
+      ]
+     ],
+     "min": 0.8565,
+     "max": 2171.2942,
+     "avg": 286.066
+    },
+    "WAVWR": {
+     "type": "REAL",
+     "null_ratio": 0.0,
+     "distinct": 45,
+     "top_values": [
+      [
+       1.8663,
+       8827
+      ],
+      [
+       13.0863,
+       6440
+      ],
+      [
+       0.8565,
+       3191
+      ],
+      [
+       1.4923,
+       2376
+      ],
+      [
+       3.3623,
+       2280
+      ],
+      [
+       6.9223,
+       2190
+      ],
+      [
+       8.2205,
+       2121
+      ],
+      [
+       3.7363,
+       2025
+      ]
+     ],
+     "min": 0.8565,
+     "max": 2171.2942,
+     "avg": 286.066
+    },
+    "NETWR": {
+     "type": "REAL",
+     "null_ratio": 0.0,
+     "distinct": 42,
+     "top_values": [
+      [
+       4.99,
+       8827
+      ],
+      [
+       34.99,
+       6440
+      ],
+      [
+       8.99,
+       4470
+      ],
+      [
+       2.29,
+       3191
+      ],
+      [
+       3.99,
+       2376
+      ],
+      [
+       21.98,
+       2121
+      ],
+      [
+       9.99,
+       2025
+      ],
+      [
+       24.99,
+       1788
+      ]
+     ],
+     "min": 2.29,
+     "max": 3578.27,
+     "avg": 486.087
+    },
+    "MWSBP": {
+     "type": "REAL",
+     "null_ratio": 0.0,
+     "distinct": 42,
+     "top_values": [
+      [
+       0.3992,
+       8827
+      ],
+      [
+       2.7992,
+       6440
+      ],
+      [
+       0.7192,
+       4470
+      ],
+      [
+       0.1832,
+       3191
+      ],
+      [
+       0.3192,
+       2376
+      ],
+      [
+       1.7584,
+       2121
+      ],
+      [
+       0.7992,
+       2025
+      ],
+      [
+       1.9992,
+       1788
+      ]
+     ],
+     "min": 0.1832,
+     "max": 286.2616,
+     "avg": 38.887
+    },
+    "ZFRACHT": {
+     "type": "REAL",
+     "null_ratio": 0.0,
+     "distinct": 42,
+     "top_values": [
+      [
+       0.1248,
+       8827
+      ],
+      [
+       0.8748,
+       6440
+      ],
+      [
+       0.2248,
+       4470
+      ],
+      [
+       0.0573,
+       3191
+      ],
+      [
+       0.0998,
+       2376
+      ],
+      [
+       0.5495,
+       2121
+      ],
+      [
+       0.2498,
+       2025
+      ],
+      [
+       0.6248,
+       1788
+      ]
+     ],
+     "min": 0.0573,
+     "max": 89.4568,
+     "avg": 12.152
+    }
+   }
+  },
+  "ZT023": {
+   "rows": 37,
+   "columns": {
+    "MATKL": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 37,
+     "top_values": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       8,
+       1
+      ]
+     ],
+     "min": 1,
+     "max": 37,
+     "avg": 19.0
+    },
+    "WGBEZ": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 37,
+     "top_values": [
+      [
+       "'Bib-Shorts'",
+       1
+      ],
+      [
+       "'Bike Racks'",
+       1
+      ],
+      [
+       "'Bike Stands'",
+       1
+      ],
+      [
+       "'Bottles and Cages'",
+       1
+      ],
+      [
+       "'Bottom Brackets'",
+       1
+      ],
+      [
+       "'Brakes'",
+       1
+      ],
+      [
+       "'Caps'",
+       1
+      ],
+      [
+       "'Chains'",
+       1
+      ]
+     ],
+     "min": "Bib-Shorts",
+     "max": "Wheels"
+    },
+    "PRODH": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 4,
+     "top_values": [
+      [
+       2,
+       14
+      ],
+      [
+       4,
+       12
+      ],
+      [
+       3,
+       8
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "min": 1,
+     "max": 4,
+     "avg": 2.784
+    }
+   }
+  },
+  "ZT179": {
+   "rows": 4,
+   "columns": {
+    "PRODH": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 4,
+     "top_values": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ]
+     ],
+     "min": 1,
+     "max": 4,
+     "avg": 2.5
+    },
+    "VTEXT": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 4,
+     "top_values": [
+      [
+       "'Accessories'",
+       1
+      ],
+      [
+       "'Bikes'",
+       1
+      ],
+      [
+       "'Clothing'",
+       1
+      ],
+      [
+       "'Components'",
+       1
+      ]
+     ],
+     "min": "Accessories",
+     "max": "Components"
+    }
+   }
+  },
+  "ZTCURC": {
+   "rows": 105,
+   "columns": {
+    "WAERK": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 105,
+     "top_values": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       8,
+       1
+      ]
+     ],
+     "min": 1,
+     "max": 105,
+     "avg": 53.0
+    },
+    "ISOCD": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 105,
+     "top_values": [
+      [
+       "'AED'",
+       1
+      ],
+      [
+       "'AFA'",
+       1
+      ],
+      [
+       "'ALL'",
+       1
+      ],
+      [
+       "'AMD'",
+       1
+      ],
+      [
+       "'ANG'",
+       1
+      ],
+      [
+       "'AOA'",
+       1
+      ],
+      [
+       "'ARS'",
+       1
+      ],
+      [
+       "'ATS'",
+       1
+      ]
+     ],
+     "min": "AED",
+     "max": "ZWD"
+    },
+    "LTEXT": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 105,
+     "top_values": [
+      [
+       "'Afghani'",
+       1
+      ],
+      [
+       "'Algerian Dinar'",
+       1
+      ],
+      [
+       "'Argentine Peso'",
+       1
+      ],
+      [
+       "'Armenian Dram'",
+       1
+      ],
+      [
+       "'Aruban Guilder'",
+       1
+      ],
+      [
+       "'Australian Dollar'",
+       1
+      ],
+      [
+       "'Azerbaijanian Manat'",
+       1
+      ],
+      [
+       "'Bahamian Dollar'",
+       1
+      ]
+     ],
+     "min": "Afghani",
+     "max": "Zloty"
+    }
+   }
+  },
+  "ZTVKO": {
+   "rows": 11,
+   "columns": {
+    "VKORG": {
+     "type": "INTEGER",
+     "null_ratio": 0.0,
+     "distinct": 11,
+     "top_values": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       8,
+       1
+      ]
+     ],
+     "min": 1,
+     "max": 11,
+     "avg": 6.0
+    },
+    "VTEXT": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 11,
+     "top_values": [
+      [
+       "'Australia'",
+       1
+      ],
+      [
+       "'Canada'",
+       1
+      ],
+      [
+       "'Central'",
+       1
+      ],
+      [
+       "'France'",
+       1
+      ],
+      [
+       "'Germany'",
+       1
+      ],
+      [
+       "'NA'",
+       1
+      ],
+      [
+       "'Northeast'",
+       1
+      ],
+      [
+       "'Northwest'",
+       1
+      ]
+     ],
+     "min": "Australia",
+     "max": "United Kingdom"
+    },
+    "LAND1": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 7,
+     "top_values": [
+      [
+       "'United States'",
+       5
+      ],
+      [
+       "'Australia'",
+       1
+      ],
+      [
+       "'Canada'",
+       1
+      ],
+      [
+       "'France'",
+       1
+      ],
+      [
+       "'Germany'",
+       1
+      ],
+      [
+       "'NA'",
+       1
+      ],
+      [
+       "'United Kingdom'",
+       1
+      ]
+     ],
+     "min": "Australia",
+     "max": "United States"
+    },
+    "ZREGGRP": {
+     "type": "TEXT",
+     "null_ratio": 0.0,
+     "distinct": 4,
+     "top_values": [
+      [
+       "'North America'",
+       6
+      ],
+      [
+       "'Europe'",
+       3
+      ],
+      [
+       "'NA'",
+       1
+      ],
+      [
+       "'Pacific'",
+       1
+      ]
+     ],
+     "min": "Europe",
+     "max": "Pacific"
+    }
+   }
+  }
+ },
+ "join_candidates": [
+  {
+   "from": "ZADRC.VKORG",
+   "to": "ZTVKO.VKORG",
+   "overlap": 1.0,
+   "by": "same_name"
+  },
+  {
+   "from": "ZKNA1.ADRNR",
+   "to": "ZADRC.ADRNR",
+   "overlap": 1.0,
+   "by": "same_name"
+  },
+  {
+   "from": "ZKNVV.ADRNR",
+   "to": "ZADRC.ADRNR",
+   "overlap": 1.0,
+   "by": "same_name"
+  },
+  {
+   "from": "ZMARA.MATKL",
+   "to": "ZT023.MATKL",
+   "overlap": 1.0,
+   "by": "same_name"
+  },
+  {
+   "from": "ZSDRSL.MATNR",
+   "to": "ZMARA.MATNR",
+   "overlap": 1.0,
+   "by": "same_name"
+  },
+  {
+   "from": "ZSDRSL.ERDAT",
+   "to": "ZSCAL.DATUM",
+   "overlap": 1.0,
+   "by": "date_key"
+  },
+  {
+   "from": "ZSDRSL.VDATU",
+   "to": "ZSCAL.DATUM",
+   "overlap": 1.0,
+   "by": "date_key"
+  },
+  {
+   "from": "ZSDRSL.WADAT",
+   "to": "ZSCAL.DATUM",
+   "overlap": 1.0,
+   "by": "date_key"
+  },
+  {
+   "from": "ZSDRSL.KUNNR",
+   "to": "ZKNVV.KUNNR",
+   "overlap": 1.0,
+   "by": "same_name"
+  },
+  {
+   "from": "ZSDRSL.KNUMH",
+   "to": "ZKONP.KNUMH",
+   "overlap": 1.0,
+   "by": "same_name"
+  },
+  {
+   "from": "ZSDRSL.WAERK",
+   "to": "ZTCURC.WAERK",
+   "overlap": 1.0,
+   "by": "same_name"
+  },
+  {
+   "from": "ZSDRSL.VKORG",
+   "to": "ZTVKO.VKORG",
+   "overlap": 1.0,
+   "by": "same_name"
+  },
+  {
+   "from": "ZSDWEB.MATNR",
+   "to": "ZMARA.MATNR",
+   "overlap": 1.0,
+   "by": "same_name"
+  },
+  {
+   "from": "ZSDWEB.ERDAT",
+   "to": "ZSCAL.DATUM",
+   "overlap": 1.0,
+   "by": "date_key"
+  },
+  {
+   "from": "ZSDWEB.VDATU",
+   "to": "ZSCAL.DATUM",
+   "overlap": 1.0,
+   "by": "date_key"
+  },
+  {
+   "from": "ZSDWEB.WADAT",
+   "to": "ZSCAL.DATUM",
+   "overlap": 1.0,
+   "by": "date_key"
+  },
+  {
+   "from": "ZSDWEB.KUNNR",
+   "to": "ZKNA1.KUNNR",
+   "overlap": 1.0,
+   "by": "same_name"
+  },
+  {
+   "from": "ZSDWEB.KNUMH",
+   "to": "ZKONP.KNUMH",
+   "overlap": 1.0,
+   "by": "same_name"
+  },
+  {
+   "from": "ZSDWEB.WAERK",
+   "to": "ZTCURC.WAERK",
+   "overlap": 1.0,
+   "by": "same_name"
+  },
+  {
+   "from": "ZSDWEB.VKORG",
+   "to": "ZTVKO.VKORG",
+   "overlap": 1.0,
+   "by": "same_name"
+  },
+  {
+   "from": "ZT023.PRODH",
+   "to": "ZT179.PRODH",
+   "overlap": 1.0,
+   "by": "same_name"
+  }
+ ]
+}

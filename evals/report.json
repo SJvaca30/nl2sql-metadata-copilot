@@ -1,0 +1,50 @@
+{
+ "questions": 45,
+ "modes": {
+  "schema": {
+   "ex": 0.067,
+   "correct": 3,
+   "executed": 37,
+   "requests": 0,
+   "retried": 3,
+   "by_trap": {
+    "code": "1/10",
+    "date": "0/7",
+    "join": "1/13",
+    "plain": "1/5",
+    "rule": "0/10"
+   },
+   "median_s": 0.0
+  },
+  "draft": {
+   "ex": 0.2,
+   "correct": 9,
+   "executed": 39,
+   "requests": 2,
+   "retried": 2,
+   "by_trap": {
+    "code": "4/10",
+    "date": "1/7",
+    "join": "2/13",
+    "plain": "2/5",
+    "rule": "0/10"
+   },
+   "median_s": 8.5
+  },
+  "approved": {
+   "ex": 0.689,
+   "correct": 31,
+   "executed": 45,
+   "requests": 0,
+   "retried": 2,
+   "by_trap": {
+    "code": "7/10",
+    "date": "4/7",
+    "join": "9/13",
+    "plain": "4/5",
+    "rule": "7/10"
+   },
+   "median_s": 8.9
+  }
+ }
+}
