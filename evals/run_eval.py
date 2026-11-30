@@ -1,7 +1,12 @@
 """평가 실행 — 같은 질문을 세 방식(schema / draft / approved)으로 돌려 실행 정확도(EX)를 잰다.
 
 실행: .venv/bin/python evals/run_eval.py schema draft approved
-결과: evals/runs/<mode>.jsonl (질문별 기록), evals/report.json·report.md (요약)
+결과: evals/runs/<mode>.jsonl (질문별 기록), evals/report.json (요약) — 개발셋 45문항, 로컬 7B 2차 기록
+
+시험셋·다른 모델: .venv/bin/python evals/run_eval.py --set test --tag <모델 이름> schema draft approved
+결과: evals/results/<tag>/<set>/<mode>.jsonl, evals/results/<tag>/<set>/report.json
+- --set dev  : questions.jsonl(Q01~Q45, 고칠 때 본 질문)
+- --set test : questions_test.jsonl(T01~T55, 고정한 뒤 고칠 때 보지 않은 질문)
 """
 from __future__ import annotations
 
@@ -32,8 +37,15 @@ def gold_rows(sql: str) -> list[list]:
 
 def run_mode(mode: str, questions: list[dict]) -> list[dict]:
     RUNS.mkdir(parents=True, exist_ok=True)
+    done = {}
+    part = RUNS / f"{mode}.partial.jsonl"
+    if part.exists():  # 중간에 끊긴 실행은 이어서 돈다
+        done = {r["id"]: r for r in map(json.loads, part.read_text(encoding="utf-8").splitlines()) if r}
     out = []
     for q in questions:
+        if q["id"] in done:
+            out.append(done[q["id"]])
+            continue
         t0 = time.monotonic()
         res = answer(q["question"], mode)
         g = gold_rows(q["gold_sql"])
@@ -44,9 +56,12 @@ def run_mode(mode: str, questions: list[dict]) -> list[dict]:
                "pred_preview": (res.get("rows") or [])[:3], "gold_preview": g[:3],
                "elapsed_s": round(time.monotonic() - t0, 1), "events": res.get("events", [])}
         out.append(rec)
+        with part.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         print(f"[{mode}] {q['id']} {'O' if ok else 'X'} {rec['status']} {rec['elapsed_s']}s", flush=True)
     (RUNS / f"{mode}.jsonl").write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in out) + "\n",
                                        encoding="utf-8")
+    part.unlink(missing_ok=True)
     return out
 
 
@@ -69,8 +84,20 @@ def summarize(results: dict[str, list[dict]]) -> dict:
     return rep
 
 
-def main(modes: list[str]) -> None:
-    questions = [json.loads(line) for line in (ROOT / "evals" / "questions.jsonl").read_text(encoding="utf-8").splitlines() if line]
+def main(argv: list[str]) -> None:
+    global RUNS
+    qfile, report = ROOT / "evals" / "questions.jsonl", ROOT / "evals" / "report.json"
+    if "--set" in argv or "--tag" in argv:
+        qset = argv[argv.index("--set") + 1] if "--set" in argv else "dev"
+        tag = argv[argv.index("--tag") + 1]
+        if qset == "test":
+            qfile = ROOT / "evals" / "questions_test.jsonl"
+        RUNS = ROOT / "evals" / "results" / tag / qset
+        report = RUNS / "report.json"
+        skip = {i for i, a in enumerate(argv) if a in ("--set", "--tag")}
+        argv = [a for i, a in enumerate(argv) if i not in skip and i - 1 not in skip]
+    modes = argv or ["schema", "draft", "approved"]
+    questions = [json.loads(line) for line in qfile.read_text(encoding="utf-8").splitlines() if line]
     results = {}
     for m in modes:
         results[m] = run_mode(m, questions)
@@ -80,9 +107,12 @@ def main(modes: list[str]) -> None:
         if m not in results and p.exists():
             results[m] = [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines() if x]
     rep = summarize({m: results[m] for m in ("schema", "draft", "approved") if m in results})
-    (ROOT / "evals" / "report.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
+    from copilot.llm import CHAT_MODEL, PROVIDER
+    rep["model"] = f"{PROVIDER}:{CHAT_MODEL}"
+    rep["question_set"] = qfile.name
+    report.write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(rep, ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:] or ["schema", "draft", "approved"])
+    main(sys.argv[1:])

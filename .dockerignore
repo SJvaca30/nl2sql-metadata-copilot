@@ -1,0 +1,13 @@
+.venv/
+.git/
+.logs/
+.pytest_cache/
+**/__pycache__/
+data/
+site/
+PROGRESS.md
+.env
+.env.*
+.azure/
+evals/runs/
+evals/runs_v1/

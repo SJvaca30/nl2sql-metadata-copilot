@@ -11,3 +11,5 @@ data/cache/
 .DS_Store
 site/dist/
 PROGRESS.md
+infra/azure.env
+.azure/

@@ -1,10 +1,12 @@
-"""로컬 화면(Streamlit): 질의 · 메타데이터 승인 · 평가 · 보완 요청.
+"""화면(Streamlit): 질의 · 메타데이터 승인 · 평가 · 보완 요청.
 
-실행: .venv/bin/streamlit run app/app.py   (Ollama 가 켜져 있어야 질의·초안이 동작)
+로컬 실행: .venv/bin/streamlit run app/app.py   (기본은 로컬 Ollama, COPILOT_LLM=azure 면 Azure OpenAI)
+Azure 배포본은 COPILOT_PUBLIC_DEMO=1 로 돈다: 누구나 여는 공개 주소라 승인 기록을 바꾸지 않고, 세션당 질문 수를 제한한다.
 """
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -21,6 +23,8 @@ st.title("NL2SQL 메타데이터 코파일럿")
 st.caption("컬럼 이름이 코드뿐인 DW에서, 승인된 메타데이터만 근거로 SQL을 만들고 검증해 답합니다. "
            "데이터: Microsoft AdventureWorksDW(MIT) — 컬럼 이름을 SAP식 코드로 바꿈.")
 
+PUBLIC_DEMO = os.environ.get("COPILOT_PUBLIC_DEMO") == "1"
+MAX_QUESTIONS = 30  # 공개 데모에서 세션 하나가 보낼 수 있는 질문 수(모델 호출 비용 상한)
 MODES = {"approved": "승인 메타데이터(서비스)", "draft": "승인 전 초안", "schema": "스키마만(비교 기준)"}
 STEP_KO = {"retrieve": "검색", "generate": "SQL 생성", "validate": "검증 실패 → 다시 생성",
            "execute": "실행", "answer": "근거", "request": "메타데이터 보완 요청", "done": "끝"}
@@ -32,7 +36,11 @@ with tab_q:
     examples = [json.loads(x)["question"] for x in (ROOT / "evals" / "questions.jsonl").read_text(encoding="utf-8").splitlines() if x]
     pick = st.selectbox("예시 질문", ["(직접 입력)"] + examples)
     q = st.text_input("질문", "" if pick == "(직접 입력)" else pick)
-    if st.button("질문하기", type="primary", disabled=not q):
+    used = st.session_state.get("asked", 0)
+    if PUBLIC_DEMO:
+        st.caption(f"공개 데모: 이 세션에서 질문 {MAX_QUESTIONS - used}번 남음")
+    if st.button("질문하기", type="primary", disabled=not q or (PUBLIC_DEMO and used >= MAX_QUESTIONS)):
+        st.session_state["asked"] = used + 1
         final = None
         with st.status("처리 중…", expanded=True) as status:
             for ev in answer_stream(q, mode):
@@ -85,7 +93,9 @@ with tab_meta:
         dc = d["columns"].get(c, {})
         ko = st.text_input("한글 이름", dc.get("ko", ""), key=f"ko-{t}-{c}")
         desc = st.text_area("설명", dc.get("description", ""), key=f"desc-{t}-{c}")
-        if st.button("승인"):
+        if PUBLIC_DEMO:
+            st.caption("공개 데모에서는 승인 기록을 바꾸지 않습니다. 승인은 로컬 실행에서 동작합니다.")
+        if st.button("승인", disabled=PUBLIC_DEMO):
             edited = ko != dc.get("ko", "") or desc != dc.get("description", "")
             catalog.approve(t, c, {"ko": ko, "description": desc, "codes": dc.get("codes", "")}, "화면 승인", edited)
             st.success(f"{t}.{c} 승인됨" + (" (수정)" if edited else ""))

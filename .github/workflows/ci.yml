@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install sqlglot==30.35.0 numpy pytest
+      - run: pip install -r requirements.txt
       - name: 데이터 받기·DB 만들기
         run: bash scripts/fetch_data.sh && python scripts/build_db.py
       - name: 테스트(게이트·실행기·훅·EX)

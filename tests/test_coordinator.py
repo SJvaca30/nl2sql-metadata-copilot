@@ -41,3 +41,26 @@ def test_answer_is_json_serializable(monkeypatch):
     w, _ = fake([{"sql": "SELECT COUNT(*) FROM ZT179", "used_columns": [], "insufficient": False, "missing": ""}])
     monkeypatch.setattr(co, "write_sql", w)
     json.dumps(co.answer("분류는 몇 개?", "schema"), ensure_ascii=False)
+
+
+def _no_file_requests(monkeypatch, hits):
+    saved = []
+    monkeypatch.setattr(co, "build_context", lambda q, m: ("ctx", hits))
+    monkeypatch.setattr(co.catalog, "add_request", lambda q, reason, cols: saved.append(reason) or {"reason": reason})
+    return saved
+
+
+def test_low_similarity_returns_request_not_answer(monkeypatch):
+    saved = _no_file_requests(monkeypatch, [{"id": "ZT179.VTEXT", "ko": "분류 이름", "rrf": 0.1, "cos": 0.05}])
+    w, calls = fake([{"sql": "SELECT 1", "used_columns": [], "insufficient": False, "missing": ""}])
+    monkeypatch.setattr(co, "write_sql", w)
+    r = co.answer("오늘 날씨 어때?", "approved")
+    assert not r["ok"] and r["reason"] == "insufficient_metadata" and not calls and saved
+
+
+def test_model_insufficient_returns_request(monkeypatch):
+    saved = _no_file_requests(monkeypatch, [{"id": "ZSDWEB.NETWR", "ko": "순매출", "rrf": 0.1, "cos": 0.9}])
+    w, _ = fake([{"sql": "", "used_columns": [], "insufficient": True, "missing": "재고 테이블이 없음"}])
+    monkeypatch.setattr(co, "write_sql", w)
+    r = co.answer("창고별 재고는?", "approved")
+    assert not r["ok"] and r["reason"] == "insufficient_metadata" and saved == ["재고 테이블이 없음"]
