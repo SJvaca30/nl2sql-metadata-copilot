@@ -1,10 +1,11 @@
 """수용 기준(AC) 판정 — docs/requirements.md 의 AC-01~12 를 한 번에 PASS/FAIL 로 판정한다.
 
-실행: .venv/bin/python proof/run_proof.py --tag <배포 모델 태그> [--url https://<배포 주소>]
+실행: .venv/bin/python proof/run_proof.py --tag <평가 모델 태그> [--url https://<공개 데모 주소>]
 결과: proof/proof-results.json (AC별 PASS/FAIL·근거), 화면에 표
 - 테스트로 판정하는 AC 는 pytest 를 실제로 돌려 그 테스트의 결과를 본다.
 - 평가로 판정하는 AC(08·09)는 evals/results/<tag>/test/report.json 을 읽는다(평가는 모델 호출이 필요해 따로 돌린다).
-- --url 이 없으면 AC-11 의 배포 확인은 SKIP 으로 남긴다.
+- --url 은 받은 주소를 그대로 열어 200 인지 본다(GitHub Pages 데모, Streamlit 이면 .../_stcore/health 를 넘긴다).
+  --url 이 없으면 AC-11 의 배포 확인은 SKIP 으로 남긴다.
 """
 from __future__ import annotations
 
@@ -46,7 +47,7 @@ def run_pytest() -> dict[str, bool]:
 
 def main(argv: list[str]) -> int:
     tag = argv[argv.index("--tag") + 1] if "--tag" in argv else None
-    url = argv[argv.index("--url") + 1].rstrip("/") if "--url" in argv else None
+    url = argv[argv.index("--url") + 1] if "--url" in argv else None
     results = {}
     tests = run_pytest()
     for ac, names in TESTS.items():
@@ -77,10 +78,10 @@ def main(argv: list[str]) -> int:
     verdict = "PASS" if keyless else "FAIL"
     if url:
         try:
-            code = urllib.request.urlopen(url + "/_stcore/health", timeout=60).status
+            code = urllib.request.urlopen(url, timeout=60).status
         except Exception as e:  # noqa: BLE001
             code = f"{type(e).__name__}"
-        ev.append(f"{url}/_stcore/health → {code}")
+        ev.append(f"{url} → {code}")
         verdict = verdict if code == 200 else "FAIL"
     else:
         ev.append("배포 주소를 주지 않아 상태 확인은 건너뜀")

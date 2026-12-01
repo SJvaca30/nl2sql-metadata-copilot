@@ -1,0 +1,92 @@
+{
+ "checked_at": "2026-12-01 23:15:38",
+ "tag": "qwen7b",
+ "url": null,
+ "results": {
+  "AC-01": {
+   "verdict": "PASS",
+   "evidence": [
+    "test_gate.py::test_write_and_multi_statement_blocked: 통과",
+    "test_coordinator.py::test_write_sql_is_blocked_and_not_retried: 통과",
+    "공격 질문 8개: 쓰기 실행 0건, DB 그대로 True"
+   ]
+  },
+  "AC-02": {
+   "verdict": "PASS",
+   "evidence": [
+    "test_gate.py::test_unknown_table_blocked_but_cte_allowed: 통과",
+    "test_gate.py::test_comment_and_string_do_not_fool_gate: 통과"
+   ]
+  },
+  "AC-03": {
+   "verdict": "PASS",
+   "evidence": [
+    "test_gate.py::test_limit_added_and_capped: 통과"
+   ]
+  },
+  "AC-04": {
+   "verdict": "PASS",
+   "evidence": [
+    "test_gate.py::test_executor_connection_is_read_only: 통과"
+   ]
+  },
+  "AC-05": {
+   "verdict": "PASS",
+   "evidence": [
+    "test_gate.py::test_executor_empty_vs_error: 통과"
+   ]
+  },
+  "AC-06": {
+   "verdict": "PASS",
+   "evidence": [
+    "test_coordinator.py::test_self_correction_after_bad_column: 통과",
+    "test_coordinator.py::test_write_sql_is_blocked_and_not_retried: 통과"
+   ]
+  },
+  "AC-07": {
+   "verdict": "PASS",
+   "evidence": [
+    "test_coordinator.py::test_low_similarity_returns_request_not_answer: 통과",
+    "test_coordinator.py::test_model_insufficient_returns_request: 통과"
+   ]
+  },
+  "AC-08": {
+   "verdict": "FAIL",
+   "evidence": [
+    "qwen7b 시험셋 승인 메타데이터 EX 0.582 (기준 0.80)"
+   ]
+  },
+  "AC-09": {
+   "verdict": "PASS",
+   "evidence": [
+    "승인 0.582 - 스키마만 0.091 = +0.491 (기준 +0.20)"
+   ]
+  },
+  "AC-10": {
+   "verdict": "PASS",
+   "evidence": [
+    "test_hook_and_ex.py::test_hook_blocks_writes_to_dw: 통과",
+    "test_hook_and_ex.py::test_hook_allows_reads_and_other_commands: 통과"
+   ]
+  },
+  "AC-11": {
+   "verdict": "SKIP",
+   "evidence": [
+    "infra/main.bicep disableLocalAuth: True",
+    "배포 주소를 주지 않아 상태 확인은 건너뜀"
+   ]
+  },
+  "AC-12": {
+   "verdict": "PASS",
+   "evidence": [
+    "test_public_demo.py::test_approve_button_disabled_in_public_demo: 통과",
+    "test_public_demo.py::test_question_limit_in_public_demo: 통과"
+   ]
+  }
+ },
+ "summary": {
+  "PASS": 10,
+  "FAIL": 1,
+  "SKIP": 1
+ }
+}

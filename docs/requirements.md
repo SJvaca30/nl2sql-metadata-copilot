@@ -32,5 +32,10 @@
 | AC-08 | 승인 메타데이터 방식은 시험셋에서 EX 0.80 이상이다. | `evals/results/<배포 모델>/test/report.json` |
 | AC-09 | 승인 메타데이터 방식의 시험셋 EX는 스키마만 방식보다 20%p 이상 높다. | 같은 보고서 |
 | AC-10 | 개발 중 Claude Code가 셸에서 DW 파일에 쓰기 명령을 내면, 훅이 exit 2로 막는다. | `tests/test_hook_and_ex.py` |
-| AC-11 | 배포본은 API 키 없이 관리 ID로 Azure OpenAI를 부르고, 상태 확인 주소(`/_stcore/health`)가 200을 돌려준다. | `infra/main.bicep`(`disableLocalAuth: true`), `proof/run_proof.py --url <배포 주소>` |
+| AC-11 | 공개 데모 주소는 200을 돌려준다. Azure 배포 정의는 API 키 없이 관리 ID로 Azure OpenAI를 부르도록 만든다. | `proof/run_proof.py --url <데모 주소>`, `infra/main.bicep`(`disableLocalAuth: true`) |
 | AC-12 | 공개 데모는 승인 기록을 바꾸지 않고, 세션 하나당 질문을 30개로 제한한다. | `app/app.py`(`COPILOT_PUBLIC_DEMO`), `tests/test_public_demo.py` |
+
+## 바꾼 기준
+
+- AC-11 (2026-12-01): 처음에는 「Azure 배포본의 `/_stcore/health`가 200」이었다. Azure 실습키 활성화가 막혀 배포 위치가 GitHub Pages 정적 데모로 바뀌었으므로(ADR-001 변경 기록), 판정 대상을 공개 데모 주소로 바꿨다. 키 없는 Azure 구성은 배포 정의에서 계속 검사한다.
+- AC-08은 바꾸지 않았다. 시험셋 결과를 본 뒤에 기준을 낮추면 시험셋이 판정 기준 노릇을 못 하기 때문이다.

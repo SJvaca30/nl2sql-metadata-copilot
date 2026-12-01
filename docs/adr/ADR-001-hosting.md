@@ -1,6 +1,16 @@
 # ADR-001 배포 위치: Azure Container Apps
 
-- 상태: 결정 (2026-11-30)
+- 상태: 보류 (2026-12-01). 처음 결정은 2026-11-30
+
+## 변경 기록 (2026-12-01)
+
+과정에서 받은 Azure in Open 실습키가 활성화되지 않아 Azure 구독을 만들지 못했다. 키 유효성 검사는 통과하지만 [활성화]에서 「Azure 무료 계정을 사용할 자격이 없음」으로 막히고, 새 Microsoft 계정으로도 같다. Microsoft 지원 요청과 운영자 문의로 푸는 중이다.
+
+그래서 지금 제출본은 아래처럼 낸다.
+
+- 공개 데모: GitHub Pages 정적 데모(실제로 돌린 질의·승인·평가 기록). 아래 「기각한 대안」 첫 줄의 한계(심사자가 질문을 직접 넣어 볼 수 없음)는 그대로 남는다.
+- 실시간 질의: 로컬 실행(`streamlit run app/app.py`, 로컬 Ollama).
+- Azure 배포 준비물: `Dockerfile`, `infra/main.bicep`, `scripts/deploy_azure.sh`, `docs/runbook.md`. 구독이 생기면 이 문서의 결정대로 배포하고 상태를 「결정」으로 되돌린다.
 
 ## 결정
 

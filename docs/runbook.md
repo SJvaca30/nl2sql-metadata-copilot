@@ -1,5 +1,7 @@
 # 운영 런북 — 배포 · 되돌리기 · 확장 · 감시 · 비용 · 정리
 
+> 2026-12-01 기준 Azure에는 배포하지 않았다(실습키 활성화 실패, ADR-001 변경 기록). 이 문서는 구독이 생겼을 때 쓸 Azure 절차다. 지금 공개 데모는 GitHub Pages이며, `main`에 push하면 GitHub Actions(`.github/workflows/ci.yml`)가 테스트를 통과한 뒤 다시 배포한다.
+
 Azure에 올린 서비스를 운영할 때 쓰는 명령을 순서대로 적었다. 설정 값(리소스 그룹, 지역, 모델)은 `infra/azure.env`에 있다. 예시는 `infra/azure.env.example`이다.
 
 ```bash
