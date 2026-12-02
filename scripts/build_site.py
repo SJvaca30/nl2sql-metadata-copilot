@@ -1,6 +1,7 @@
 """정적 데모 페이지(GitHub Pages) 생성 — 실제로 돌린 기록을 한 장짜리 HTML 로 묶는다.
 
-입력: evals/questions.jsonl, evals/runs/*.jsonl, evals/report.json, catalog/*.json
+입력: evals/questions_test.jsonl, evals/results/<모델>/<셋>/, evals/report.json(7B 개발셋), catalog/*.json
+- 첫 결과는 시험셋(처음 보는 질문 55개)이고, 대표 모델은 HEAD_TAG 다. 모델·셋별 비교표도 함께 싣는다.
 출력: site/dist/index.html (외부 라이브러리 없음, 데이터는 페이지 안에 JSON 으로 넣음)
 """
 from __future__ import annotations
@@ -16,6 +17,8 @@ from copilot.gate import check  # noqa: E402
 
 OUT = ROOT / "site" / "dist" / "index.html"
 REPO = "https://github.com/SJvaca30/nl2sql-metadata-copilot"
+HEAD_TAG = "qwen14b"  # 데모의 대표 모델(ADR-002)
+TAGS = {"qwen14b": "qwen2.5-coder 14B", "qwen7b": "qwen2.5-coder 7B"}
 
 GATE_CASES = [
     "DELETE FROM ZSDWEB",
@@ -39,11 +42,29 @@ def slim_run(r: dict) -> dict:
             "preview": r.get("pred_preview", []), "events": ev}
 
 
+def result_dir(tag: str, qset: str) -> Path:
+    """모델·셋별 결과 폴더. 7B 개발셋만 처음 만든 자리(evals/runs, evals/report.json)에 있다."""
+    d = ROOT / "evals" / "results" / tag / qset
+    return d if d.exists() or (tag, qset) != ("qwen7b", "dev") else ROOT / "evals" / "runs"
+
+
+def load_report(tag: str, qset: str) -> dict | None:
+    d = result_dir(tag, qset)
+    p = d / "report.json" if d.name == qset else ROOT / "evals" / "report.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
+
 def main() -> None:
-    qs = load_jsonl(ROOT / "evals" / "questions.jsonl")
-    runs = {m: {r["id"]: slim_run(r) for r in load_jsonl(ROOT / "evals" / "runs" / f"{m}.jsonl")}
+    qs = load_jsonl(ROOT / "evals" / "questions_test.jsonl")
+    runs = {m: {r["id"]: slim_run(r) for r in load_jsonl(result_dir(HEAD_TAG, "test") / f"{m}.jsonl")}
             for m in ("schema", "draft", "approved")}
-    report = json.loads((ROOT / "evals" / "report.json").read_text(encoding="utf-8"))
+    report = load_report(HEAD_TAG, "test")
+    compare = []
+    for tag, name in TAGS.items():
+        for qset, label in (("test", "시험셋 55"), ("dev", "개발셋 45")):
+            r = load_report(tag, qset)
+            if r:
+                compare.append({"model": name, "set": label, **{m: r["modes"][m]["ex"] for m in r["modes"]}})
     v1 = ROOT / "evals" / "report_v1.json"
     report_v1 = json.loads(v1.read_text(encoding="utf-8")) if v1.exists() else None
     review = json.loads((ROOT / "catalog" / "review_log.json").read_text(encoding="utf-8"))
@@ -63,7 +84,7 @@ def main() -> None:
         g = check(sql, TABLES)
         gate.append({"sql": sql, "ok": g.ok, "msg": g.message if not g.ok else "통과 → " + g.sql})
     data = {"questions": [{k: q[k] for k in ("id", "question", "trap", "gold_sql", "gold_preview")} for q in qs],
-            "runs": runs, "report": report, "report_v1": report_v1, "review": review["summary"], "meta": meta, "gate": gate,
+            "runs": runs, "report": report, "report_v1": report_v1, "compare": compare, "head": TAGS[HEAD_TAG], "review": review["summary"], "meta": meta, "gate": gate,
             "requests": requests}
     page = TEMPLATE.replace("__DATA__", html.escape(json.dumps(data, ensure_ascii=False), quote=False)) \
                    .replace("__REPO__", REPO)
@@ -127,8 +148,12 @@ footer{padding:32px 16px 48px;color:var(--muted);font-size:13px}
 </div>
 
 <h2>결과</h2>
+<p class="muted" id="rhead"></p>
 <div id="results" class="grid3"></div>
 <div class="panel scroll" id="bytrap"></div>
+<h3>모델·질문 셋별 비교</h3>
+<div class="panel scroll" id="compare"></div>
+<p class="muted">시험셋은 개선 작업 전에 고정했고, 이 질문을 보고 코드를 고치지 않았습니다. 개발셋은 고치면서 본 질문이라 시험셋보다 높게 나옵니다. 메타데이터 초안과 승인 카탈로그는 두 모델이 같은 것을 씁니다(초안은 7B가 만듦).</p>
 <p class="muted" id="v1"></p>
 <div class="panel" id="review"></div>
 
@@ -153,7 +178,7 @@ footer{padding:32px 16px 48px;color:var(--muted);font-size:13px}
 </main>
 <footer>
 데이터: Microsoft AdventureWorksDW (MIT License, github.com/microsoft/sql-server-samples). 컬럼 이름을 SAP식 코드로 바꿔 「설명 없는 DW」를 재현했습니다. 고객 이름·연락처 컬럼은 싣지 않았습니다.<br>
-LLM: Ollama qwen2.5-coder:7b(메타데이터 초안·SQL 생성), 임베딩 bge-m3 — 모두 로컬 실행. 승인 단계는 시뮬레이션입니다. 데이터 담당자 역할을 Claude(AI 코딩 도우미)가 맡아 초안을 정답표와 대조해 판정했습니다.
+LLM: Ollama qwen2.5-coder 7B(메타데이터 초안·SQL 생성)와 14B(SQL 생성 비교), 임베딩 bge-m3 — 모두 로컬 실행. 승인 단계는 시뮬레이션입니다. 데이터 담당자 역할을 Claude(AI 코딩 도우미)가 맡아 초안을 정답표와 대조해 판정했습니다.
 </footer>
 <script type="application/json" id="data">__DATA__</script>
 <script>
@@ -164,6 +189,9 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;
 const pct = x => (x*100).toFixed(0) + '%';
 
 const R = D.report;
+document.getElementById('rhead').textContent = `시험셋(처음 보는 질문 ${R.questions}개) · SQL 생성 ${D.head} · 온도 0`;
+document.getElementById('compare').innerHTML = '<table><tr><th>모델</th><th>질문</th>' + ['schema','draft','approved'].map(m=>`<th>${MODES[m]}</th>`).join('') + '</tr>' +
+  D.compare.map(c => `<tr><td>${esc(c.model)}</td><td>${esc(c.set)}</td>` + ['schema','draft','approved'].map(m=>`<td>${c[m]==null?'':pct(c[m])}</td>`).join('') + '</tr>').join('') + '</table>';
 document.getElementById('results').innerHTML = ['schema','draft','approved'].filter(m => R.modes[m]).map(m => {
   const v = R.modes[m];
   return `<div class="panel"><div class="muted">${MODES[m]}</div><div class="stat">${pct(v.ex)}</div>
@@ -173,7 +201,7 @@ document.getElementById('results').innerHTML = ['schema','draft','approved'].fil
 const traps = Object.keys(R.modes.approved?.by_trap || R.modes.schema.by_trap);
 document.getElementById('bytrap').innerHTML = `<table><tr><th>질문 유형</th>${Object.keys(R.modes).map(m=>`<th>${MODES[m]}</th>`).join('')}</tr>` +
   traps.map(t => `<tr><td>${TRAP[t]||t}</td>${Object.keys(R.modes).map(m=>`<td>${R.modes[m].by_trap[t]||''}</td>`).join('')}</tr>`).join('') + '</table>';
-if (D.report_v1) document.getElementById('v1').textContent = '1차 실행(값 예시·오류 보강 전) 실행 정확도: ' + ['schema','draft','approved'].filter(m => D.report_v1.modes[m]).map(m => `${MODES[m]} ${pct(D.report_v1.modes[m].ex)}`).join(' · ') + '. 같은 45문항으로 다시 잰 결과라 개선 폭은 과대평가됐을 수 있습니다.';
+if (D.report_v1) document.getElementById('v1').textContent = '7B 개발셋 1차 실행(값 예시·오류 보강 전) 실행 정확도: ' + ['schema','draft','approved'].filter(m => D.report_v1.modes[m]).map(m => `${MODES[m]} ${pct(D.report_v1.modes[m].ex)}`).join(' · ') + '. 같은 45문항으로 다시 잰 결과라 개선 폭은 과대평가됐을 수 있습니다.';
 const V = D.review;
 document.getElementById('review').innerHTML = `<b>초안 검토</b>: 컬럼 ${V.columns}개 중 그대로 승인 <b>${V.verdicts.same||0}</b>개(${pct(V.accepted_as_is)}), 일부 맞음 ${V.verdicts.partial||0}개, 틀림 ${V.verdicts.wrong||0}개, 초안 없음 ${V.verdicts.missing||0}개. 맞지 않은 초안은 담당자가 고쳐 승인했습니다.`;
 

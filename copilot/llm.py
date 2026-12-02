@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "data" / "cache"
 OLLAMA = os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434")
-CHAT_MODEL = os.environ.get("COPILOT_CHAT_MODEL", "qwen2.5-coder:7b")
+CHAT_MODEL = os.environ.get("COPILOT_CHAT_MODEL", "qwen2.5-coder:14b")  # ADR-002
 EMBED_MODEL = os.environ.get("COPILOT_EMBED_MODEL", "bge-m3")
 PROVIDER = os.environ.get("COPILOT_LLM", "ollama")
 # 추론형 모델 일부는 temperature 를 받지 않는다. 그런 모델이면 COPILOT_TEMPERATURE=none 으로 끈다.

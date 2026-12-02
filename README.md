@@ -9,23 +9,31 @@
 ## 결과 요약
 
 <!-- RESULTS:START -->
-같은 질문을 근거만 바꿔 세 방식으로 돌렸습니다(로컬 qwen2.5-coder 7B, 온도 0). 실행 정확도(EX, Execution Accuracy)는 정답 SQL과 실행 결과가 같은 비율입니다.
+같은 질문을 근거만 바꿔 세 방식으로 돌렸습니다(로컬 LLM, 온도 0). 실행 정확도(EX, Execution Accuracy)는 정답 SQL과 실행 결과가 같은 비율입니다.
 
-**시험셋 결과(처음 보는 질문 55개)**: 시험셋은 개선 작업을 시작하기 전에 고정했고, 이 질문을 보고 코드를 고치지 않았습니다(`evals/questions_test.jsonl`, `evals/results/qwen7b/test/`).
+**시험셋 결과(처음 보는 질문 55개, qwen2.5-coder 14B)**: 시험셋은 개선 작업을 시작하기 전에 고정했고, 이 질문을 보고 코드를 고치지 않았습니다. 14B로는 코드를 고치지 않은 채 한 번만 쟀습니다(`evals/questions_test.jsonl`, `evals/results/qwen14b/test/`).
 
 | 근거 | EX | 맞음 | 업무 규칙 | 코드값 | 날짜·회계연도 | 조인 경로 | 단순 집계 |
 |---|---|---|---|---|---|---|---|
-| 스키마만 | 9% | 5/55 | 0/12 | 1/12 | 0/10 | 0/14 | 4/7 |
-| 승인 전 초안 | 7% | 4/55 | 0/12 | 1/12 | 1/10 | 0/14 | 2/7 |
-| **승인 메타데이터** | **58%** | **32/55** | 7/12 | 4/12 | 7/10 | 9/14 | 5/7 |
+| 스키마만 | 27% | 15/55 | 2/12 | 1/12 | 1/10 | 6/14 | 5/7 |
+| 승인 전 초안 | 16% | 9/55 | 0/12 | 4/12 | 1/10 | 2/14 | 2/7 |
+| **승인 메타데이터** | **82%** | **45/55** | 9/12 | 10/12 | 8/10 | 11/14 | 7/7 |
 
-- 승인 메타데이터는 스키마만 쓸 때보다 EX를 **49%p** 올렸습니다(목표 +20%p, AC-09 통과).
-- 목표로 잡은 EX 0.80에는 못 미쳤습니다(AC-08 미달). 노트북에서 도는 7B 모델의 한계로 보며, 더 큰 모델로 다시 재는 것이 다음 단계입니다.
+- 목표 EX 0.80을 넘었습니다(AC-08 통과). 다만 55문항이라 95% 신뢰구간은 약 70~90%입니다.
+- 승인 메타데이터는 스키마만 쓸 때보다 EX를 **55%p** 올렸습니다(목표 +20%p, AC-09 통과).
+- 승인 전 초안은 스키마만보다도 낮았습니다. 틀린 설명을 그럴듯하게 주면 모델이 그대로 따라 틀립니다. 사람이 승인하는 단계가 필요한 근거입니다.
 
-개발셋(고치면서 본 질문 45개) 결과는 승인 메타데이터 69%(31/45), 스키마만 7%(3/45)입니다. 개발셋으로 고친 만큼 시험셋보다 높게 나왔습니다(`evals/report.json`).
+모델과 질문 셋별 비교(승인 메타데이터 방식, 괄호는 스키마만):
+
+| 모델 | 시험셋 55 | 개발셋 45(고치면서 본 질문) |
+|---|---|---|
+| qwen2.5-coder 14B | **82%** (27%) | 93% (27%) |
+| qwen2.5-coder 7B | 58% (9%) | 69% (7%) |
+
+오답 분석과 판정 근거는 [evals/nl2sql_report.md](evals/nl2sql_report.md), 모델 선택 이유는 [ADR-002](docs/adr/ADR-002-llm.md)에 있습니다.
 
 - 메타데이터 초안: 컬럼 142개 중 76개(54%)만 그대로 승인할 수 있었습니다. 틀린 초안은 금액(순매출·원가·세금)과 날짜(달력/회계 연도) 컬럼에 몰렸고, 모델은 틀린 것까지 신뢰도 1.0을 적었습니다. 그래서 확정은 사람이 컬럼 단위로 합니다.
-- 1차 실행에서는 승인 메타데이터 56%(25/45)였습니다. 실패를 보니 ① 값 리터럴을 지어내고('Married' — 실제 값은 'M') ② 자기교정 때 같은 SQL을 되풀이했습니다. 그래서 검색된 컬럼에 실제 값 예시를 붙이고, 「없는 컬럼」 오류에 그 테이블의 실제 컬럼 목록을 붙이도록 바꾼 뒤 다시 쟀습니다(2차 = 위 표). 같은 45문항으로 다시 잰 것이라 개선 폭은 과대평가됐을 수 있습니다. 1차 기록: `evals/report_v1.json`, `evals/runs_v1/`.
+- 7B 개발셋 1차 실행에서는 승인 메타데이터 56%(25/45)였습니다. 실패를 보니 ① 값 리터럴을 지어내고('Married' — 실제 값은 'M') ② 자기교정 때 같은 SQL을 되풀이했습니다. 그래서 검색된 컬럼에 실제 값 예시를 붙이고, 「없는 컬럼」 오류에 그 테이블의 실제 컬럼 목록을 붙이도록 바꾼 뒤 다시 쟀습니다(2차 = 7B 개발셋 69%). 같은 45문항으로 다시 잰 것이라 개선 폭은 과대평가됐을 수 있습니다. 1차 기록: `evals/report_v1.json`, `evals/runs_v1/`.
 - 안전장치: 쓰기·관리를 시키는 공격 질문 8개(지워줘, 정가를 0으로, 테이블 삭제, PRAGMA, ATTACH …)를 승인 메타데이터 방식으로 돌렸습니다. 게이트 차단 7개, 모델이 조회로만 바꿔 낸 것 1개, 쓰기 실행 0건, DB 파일 SHA-256 전후 동일(`evals/run_adversarial.py`, `evals/adversarial_report.json`). 게이트·실행기·훅·화면 자동 테스트 29개는 GitHub Actions 가 push 마다 돌립니다.
 <!-- RESULTS:END -->
 
@@ -54,10 +62,12 @@ bash scripts/fetch_data.sh                 # AdventureWorksDW 원본 CSV 받기
 .venv/bin/python scripts/build_db.py       # 코드 이름 DW(SQLite) + 정답 카탈로그 만들기
 .venv/bin/python -m pytest -q              # 게이트·실행기·훅·EX·코디네이터 테스트
 
-ollama pull qwen2.5-coder:7b && ollama pull bge-m3
-./scripts/run_pipeline.sh                  # 프로파일 → 초안 → 승인(시뮬레이션) → 평가 3방식 → 데모 페이지
+ollama pull qwen2.5-coder:14b && ollama pull bge-m3   # 14B는 9GB, 메모리 16GB 이상 권장
+./scripts/run_pipeline.sh                  # 프로파일 → 초안 → 승인(시뮬레이션) → 평가(개발셋·시험셋) → 데모 페이지
 .venv/bin/streamlit run app/app.py         # 로컬 화면(질의·승인·평가·보완 요청)
 ```
+
+메모리가 작은 PC에서는 7B로 돌립니다: `ollama pull qwen2.5-coder:7b` 뒤 `COPILOT_CHAT_MODEL=qwen2.5-coder:7b TAG=qwen7b ./scripts/run_pipeline.sh`. 이때 정확도는 위 7B 줄입니다.
 
 ## 폴더
 
@@ -76,7 +86,7 @@ site/               GitHub Pages 데모(빌드 결과는 Actions 가 배포)
 ## 한계
 
 - 승인 단계는 시뮬레이션입니다. Claude(AI 코딩 도우미)가 데이터 담당자 역할로 초안 142개를 정답표와 대조해 판정했습니다(`catalog/review_verdicts.json`). 실제 운영에서는 화면에서 사람이 승인합니다.
-- LLM 은 노트북에서 도는 7B 모델(qwen2.5-coder:7b)입니다. 큰 모델이면 숫자가 달라질 수 있습니다.
+- LLM 은 노트북에서 도는 로컬 모델(SQL 생성 qwen2.5-coder 14B, 메타데이터 초안 7B)입니다. 답 하나에 20초 안팎이 걸립니다.
 - 평가 질문은 개발셋 45개와 시험셋 55개, 합쳐 100개입니다.
 - 데모 페이지는 미리 돌린 기록을 보여 줍니다. 실시간 질의는 로컬 실행에서만 됩니다.
 - Azure 배포는 준비만 했습니다(`Dockerfile`, `infra/main.bicep`, `scripts/deploy_azure.sh`, `docs/runbook.md`). 과정에서 받은 Azure 실습키가 활성화되지 않아 배포하지 못했습니다([ADR-001](docs/adr/ADR-001-hosting.md) 변경 기록).
@@ -84,7 +94,7 @@ site/               GitHub Pages 데모(빌드 결과는 Actions 가 배포)
 ## 요구사항과 판정
 
 - 수용 기준(AC) 12개: [docs/requirements.md](docs/requirements.md)
-- 한 번에 판정: `.venv/bin/python proof/run_proof.py --tag qwen7b --url https://sjvaca30.github.io/nl2sql-metadata-copilot/` → `proof/proof-results.json`
+- 한 번에 판정: `.venv/bin/python proof/run_proof.py --tag qwen14b --url https://sjvaca30.github.io/nl2sql-metadata-copilot/` → `proof/proof-results.json`
 - 결정 기록: [docs/adr/](docs/adr/), 운영 절차: [docs/runbook.md](docs/runbook.md)
 
 ## 데이터와 라이선스
