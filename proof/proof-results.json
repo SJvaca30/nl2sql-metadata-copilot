@@ -1,7 +1,7 @@
 {
- "checked_at": "2026-12-02 11:12:27",
+ "checked_at": "2026-12-02 13:17:16",
  "tag": "qwen14b",
- "url": null,
+ "url": "https://sjvaca30.github.io/nl2sql-metadata-copilot/",
  "results": {
   "AC-01": {
    "verdict": "PASS",
@@ -70,10 +70,10 @@
    ]
   },
   "AC-11": {
-   "verdict": "SKIP",
+   "verdict": "PASS",
    "evidence": [
     "infra/main.bicep disableLocalAuth: True",
-    "배포 주소를 주지 않아 상태 확인은 건너뜀"
+    "https://sjvaca30.github.io/nl2sql-metadata-copilot/ → 200"
    ]
   },
   "AC-12": {
@@ -85,8 +85,8 @@
   }
  },
  "summary": {
-  "PASS": 11,
+  "PASS": 12,
   "FAIL": 0,
-  "SKIP": 1
+  "SKIP": 0
  }
 }
