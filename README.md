@@ -89,7 +89,7 @@ site/               GitHub Pages 데모(빌드 결과는 GitHub Actions가 배�
 - LLM은 노트북에서 실행되는 로컬 모델(SQL 생성 qwen2.5-coder 14B, 메타데이터 초안 7B)입니다. 응답 1건당 약 20초가 소요됩니다.
 - 평가 질문은 개발셋 45개와 시험셋 55개, 총 100개입니다.
 - 데모 페이지는 사전 실행 기록을 제공합니다. 실시간 질의는 로컬 실행 환경에서만 가능합니다.
-- Azure 배포는 준비 단계까지 완료했습니다(`Dockerfile`, `infra/main.bicep`, `scripts/deploy_azure.sh`, `docs/runbook.md`). 과정에서 제공된 Azure 실습키가 활성화되지 않아 배포하지 못했습니다([ADR-001](docs/adr/ADR-001-hosting.md) 변경 기록).
+- Azure 배포는 준비 단계까지 완료했습니다(`Dockerfile`, `infra/main.bicep`, `scripts/deploy_azure.sh`, `docs/runbook.md`). 배포하지 못한 사유는 구독 미확보입니다. 과정에서 제공된 Azure in Open 실습키는 유효성 검사는 통과했으나, 활성화 단계에서 「Azure 무료 계정을 사용할 자격이 없음」 오류가 발생했고 새 Microsoft 계정으로도 결과가 같았습니다([ADR-001](docs/adr/ADR-001-hosting.md) 변경 기록). 이에 공개 데모는 GitHub Pages로 제공합니다.
 
 ## 요구사항과 판정
 
